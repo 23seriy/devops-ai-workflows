@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-11-28
+
+### Added — Workflows
+
+- `/aws-open-cost-allocation` — cost-allocation tag coverage: untagged spend, per-service gaps, inconsistent values, activation status
+- `/postmortem` — blameless post-mortem from a transcript (timeline, impact, root cause, detection, action items)
+- `/runbook-from-incident` — turn a resolved incident into a reusable runbook (diagnosis, mitigation, rollback, escalation)
+- `/cve-impact-assessment` — given a CVE, assess stack impact across repos/images and prioritise remediation
+
+This completes the original roadmap (42 workflows total); the README roadmap now lists fresh ideas.
+
 ### Improved
 
 - **`scripts/tag-release.sh`** — works with branch protection: instead of requiring you to be *on* `main`, it verifies HEAD is already contained in `origin/main` (fetched first). Tags can now be cut from `main` or a detached HEAD at the merged commit, and local-only commits are refused. Refactored into a sourceable `main()` and covered by 6 bats tests.

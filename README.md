@@ -37,7 +37,9 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | **Reduce cost** | [`/k8s-cost-hotspots`](./.claude/commands/k8s-cost-hotspots.md) | [`/aws-cost-quickscan`](./.claude/commands/aws-cost-quickscan.md) |
 | **Write a query / alert** | [`/prometheus-query-helper`](./.claude/commands/prometheus-query-helper.md) | — |
 | **Prepping a release or upgrade** | [`/release-checklist`](./.claude/commands/release-checklist.md) | [`/k8s-upgrade-readiness`](./.claude/commands/k8s-upgrade-readiness.md) |
-| **Found a leak, CVE, or error flood** | [`/iac-secrets-scan`](./.claude/commands/iac-secrets-scan.md) | [`/image-cve-triage`](./.claude/commands/image-cve-triage.md), [`/log-pattern-extract`](./.claude/commands/log-pattern-extract.md) |
+| **Found a leak, CVE, or error flood** | [`/iac-secrets-scan`](./.claude/commands/iac-secrets-scan.md) | [`/image-cve-triage`](./.claude/commands/image-cve-triage.md), [`/cve-impact-assessment`](./.claude/commands/cve-impact-assessment.md), [`/log-pattern-extract`](./.claude/commands/log-pattern-extract.md) |
+| **Writing up an incident** | [`/postmortem`](./.claude/commands/postmortem.md) | [`/runbook-from-incident`](./.claude/commands/runbook-from-incident.md) |
+| **Tag coverage / showback** | [`/aws-open-cost-allocation`](./.claude/commands/aws-open-cost-allocation.md) | [`/aws-cost-quickscan`](./.claude/commands/aws-cost-quickscan.md) |
 
 ### Kubernetes
 
@@ -65,6 +67,7 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | [aws-lambda-debug](./.claude/commands/aws-lambda-debug.md) | `/aws-lambda-debug` | Read-only Lambda diagnostics: errors, throttles, duration percentiles, cold starts, DLQ, VPC/ENI, concurrency, event source mappings, layers, and IAM role. | `aws` CLI. Optional: `jq`. |
 | [aws-ecs-service-debug](./.claude/commands/aws-ecs-service-debug.md) | `/aws-ecs-service-debug` | Read-only ECS/Fargate service diagnostics: task rollout failures, stopped-task reasons, deployment circuit breaker, target group health, task IAM roles, and logs. | `aws` CLI. Optional: `jq`. |
 | [aws-s3-audit](./.claude/commands/aws-s3-audit.md) | `/aws-s3-audit` | Read-only S3 security & hygiene audit: public access, bucket policies, ACLs, encryption, versioning, lifecycle, logging, and replication. | `aws` CLI. Optional: `jq`. |
+| [aws-open-cost-allocation](./.claude/commands/aws-open-cost-allocation.md) | `/aws-open-cost-allocation` | Compare cost-allocation tag coverage: untagged spend, per-service gaps, inconsistent values, activation status, drift vs policy. Read-only. | `aws` CLI, Cost Explorer. Optional: `jq`. |
 
 ### IaC
 
@@ -102,6 +105,7 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | [secrets-leak-scan](./.claude/commands/secrets-leak-scan.md) | `/secrets-leak-scan` | Scan git repo history for leaked secrets: API keys, passwords, tokens, private keys. Uses gitleaks, trufflehog, or regex fallback. | Git repo. Optional: `gitleaks`, `trufflehog`. |
 | [repo-health](./.claude/commands/repo-health.md) | `/repo-health` | Audit repository hygiene: README, license, CI, branch/release hygiene, tracked secrets, ownership, and automation gaps. | Local git repo. Optional: `gh`, `jq`. |
 | [dependency-upgrade-plan](./.claude/commands/dependency-upgrade-plan.md) | `/dependency-upgrade-plan` | Inventory outdated deps and produce a risk-grouped upgrade plan (safe patch/minor batches, CVE-driven, isolated majors). Read-only. | Manifests. Optional: package managers. |
+| [cve-impact-assessment](./.claude/commands/cve-impact-assessment.md) | `/cve-impact-assessment` | Given a CVE, assess stack impact: match packages/images, map to services, prioritise remediation. Read-only. | CVE ID, repos/SBOM. Optional: OSV/EPSS. |
 
 ### Observability & Incident
 
@@ -110,6 +114,8 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | [incident-triage](./.claude/commands/incident-triage.md) | `/incident-triage` | Guided first 15 minutes of a production incident: timeline, blast radius, evidence gathering, mitigation suggestions. | Access to affected environment. |
 | [prometheus-query-helper](./.claude/commands/prometheus-query-helper.md) | `/prometheus-query-helper` | Turn a plain-English monitoring intent into a validated PromQL query with rationale, cardinality notes, and an example alert. Read-only. | None. Optional: `curl`, `jq`, a Prometheus URL. |
 | [log-pattern-extract](./.claude/commands/log-pattern-extract.md) | `/log-pattern-extract` | Cluster and rank repeated errors from a large log dump: counts, first/last seen, and redacted samples. Read-only. | Log file. Optional: `jq`. |
+| [postmortem](./.claude/commands/postmortem.md) | `/postmortem` | Blameless post-mortem from a transcript: timeline, impact, root cause, detection, action items. Read-only. | Incident notes/transcript. |
+| [runbook-from-incident](./.claude/commands/runbook-from-incident.md) | `/runbook-from-incident` | Turn a resolved incident into a reusable runbook: symptoms, diagnosis, mitigation, rollback, escalation, verification. Read-only. | Post-mortem/notes. |
 
 ### Productivity
 
@@ -228,20 +234,14 @@ devops-ai-workflows/
 
 ## Roadmap
 
-Ideas I plan to add (PRs welcome):
+The original roadmap is complete (42 workflows shipped). Ideas welcome — open an issue or PR:
 
-### AWS / cloud
-
-- [ ] `/aws-open-cost-allocation` — compare tag coverage across cost allocation reports and accounts
-
-### Observability & incident
-
-- [ ] `/postmortem` — blameless post-mortem from a transcript
-- [ ] `/runbook-from-incident` — turn a resolved incident into a reusable runbook
-
-### Security & repo hygiene
-
-- [ ] `/cve-impact-assessment` — given a CVE, check whether your stack is affected
+- `/gcp-committed-use-audit` and `/azure-cost-review` — mirror the AWS cost workflows for other clouds
+- `/k8s-network-policy-review` — audit NetworkPolicies for default-deny coverage and over-broad rules
+- `/argocd-app-health` — diagnose ArgoCD `Sync`/`Healthy` drift across applications
+- `/kafka-health` — consumer lag, under-replicated partitions, disk pressure
+- `/mongo-health` — replica-set status, slow queries, index usage, oplog window
+- `/slo-review` — error-budget burn and SLO review from a metrics export
 
 ## Releasing
 
