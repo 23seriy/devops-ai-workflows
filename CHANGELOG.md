@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-11-28
+
 ### Added — Workflows
 
 - `/iac-secrets-scan` — scan IaC (Terraform, Helm, manifests, CI, .env) for hardcoded secrets with redaction and remediation
