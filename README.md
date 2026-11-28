@@ -27,6 +27,8 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | --- | --- | --- |
 | **Something is down right now** | [`/incident-triage`](./.claude/commands/incident-triage.md) | [`/k8s-debug`](./.claude/commands/k8s-debug.md), [`/aws-eks-debug`](./.claude/commands/aws-eks-debug.md), [`/aws-rds-health`](./.claude/commands/aws-rds-health.md) |
 | **One workload is unhealthy** | [`/k8s-workload-debug`](./.claude/commands/k8s-workload-debug.md) | [`/k8s-storage-debug`](./.claude/commands/k8s-storage-debug.md), [`/helm-release-debug`](./.claude/commands/helm-release-debug.md) |
+| **ArgoCD shows OutOfSync / Degraded** | [`/argocd-app-health`](./.claude/commands/argocd-app-health.md) | [`/k8s-workload-debug`](./.claude/commands/k8s-workload-debug.md) |
+| **Locking down network access** | [`/k8s-network-policy-review`](./.claude/commands/k8s-network-policy-review.md) | [`/k8s-rbac-audit`](./.claude/commands/k8s-rbac-audit.md) |
 | **A deploy / release is stuck** | [`/helm-release-debug`](./.claude/commands/helm-release-debug.md) | [`/ci-debug`](./.claude/commands/ci-debug.md), [`/release-checklist`](./.claude/commands/release-checklist.md) |
 | **CI is red** | [`/ci-debug`](./.claude/commands/ci-debug.md) | [`/jenkins-pipeline-review`](./.claude/commands/jenkins-pipeline-review.md), [`/github-actions-review`](./.claude/commands/github-actions-review.md) |
 | **Traffic can't reach a service** | [`/aws-vpc-debug`](./.claude/commands/aws-vpc-debug.md) | [`/dns-debug`](./.claude/commands/dns-debug.md), [`/tls-cert-audit`](./.claude/commands/tls-cert-audit.md) |
@@ -53,6 +55,8 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | [k8s-storage-debug](./.claude/commands/k8s-storage-debug.md) | `/k8s-storage-debug` | Diagnose Kubernetes storage issues top-down: pod → PVC → PV → StorageClass → CSI driver → node disk pressure. Read-only, generates a markdown report. | `kubectl`. Optional: `jq`. |
 | [helm-release-debug](./.claude/commands/helm-release-debug.md) | `/helm-release-debug` | Diagnose a stuck or failed Helm release: history, values diff, hook failures, rendered manifest vs cluster, workload health. | `helm` v3, `kubectl`. Optional: `jq`, `yq`. |
 | [helm-chart-review](./.claude/commands/helm-chart-review.md) | `/helm-chart-review` | Review a Helm chart for security, reliability, and best practices: resource specs, probes, security context, PDBs, anti-affinity, RBAC. | Helm chart source. Optional: `helm` CLI. |
+| [k8s-network-policy-review](./.claude/commands/k8s-network-policy-review.md) | `/k8s-network-policy-review` | Audit NetworkPolicies: default-deny coverage per namespace, over-broad ingress/egress, exposed services without policy. Read-only. | `kubectl`, `jq`. |
+| [argocd-app-health](./.claude/commands/argocd-app-health.md) | `/argocd-app-health` | ArgoCD fleet health: OutOfSync drift, Degraded apps, failed syncs, stuck operations, prune risk. Read-only. | `kubectl`, `jq`. Optional: `argocd` CLI. |
 
 ### AWS / Cloud
 
@@ -234,11 +238,9 @@ devops-ai-workflows/
 
 ## Roadmap
 
-The original roadmap is complete (42 workflows shipped). Ideas welcome — open an issue or PR:
+The original roadmap is complete (44 workflows shipped). Ideas welcome — open an issue or PR:
 
 - `/gcp-committed-use-audit` and `/azure-cost-review` — mirror the AWS cost workflows for other clouds
-- `/k8s-network-policy-review` — audit NetworkPolicies for default-deny coverage and over-broad rules
-- `/argocd-app-health` — diagnose ArgoCD `Sync`/`Healthy` drift across applications
 - `/kafka-health` — consumer lag, under-replicated partitions, disk pressure
 - `/mongo-health` — replica-set status, slow queries, index usage, oplog window
 - `/slo-review` — error-budget burn and SLO review from a metrics export

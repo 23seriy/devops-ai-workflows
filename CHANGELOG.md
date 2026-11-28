@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Added — Workflows
+
+- `/k8s-network-policy-review` — audit NetworkPolicies: default-deny coverage per namespace, over-broad ingress/egress, exposed services without policy
+- `/argocd-app-health` — ArgoCD fleet health: OutOfSync drift, Degraded apps, failed syncs, stuck operations, prune risk
+
 ## [1.4.0] — 2026-11-28
 
 ### Added — Workflows
