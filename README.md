@@ -160,7 +160,7 @@ Standalone shell utilities referenced by workflows or useful on their own:
 | [aws-whoami.sh](./scripts/aws-whoami.sh) | `./aws-whoami.sh [profile]` — quick AWS identity check: caller, region, account alias, org, SSO role. |
 | [stale-branches.sh](./scripts/stale-branches.sh) | `./stale-branches.sh [days] [--remote]` — list git branches older than N days with last commit info. |
 | [validate-repo.sh](./scripts/validate-repo.sh) | `./scripts/validate-repo.sh` — validate frontmatter, README registration, report paths, read-only policy, fence balance, release-tag/changelog parity, plus optional lint. |
-| [tag-release.sh](./scripts/tag-release.sh) | `./scripts/tag-release.sh <version> [--push]` — cut an annotated release tag after checking the changelog section, clean tree, and `main`. |
+| [tag-release.sh](./scripts/tag-release.sh) | `./scripts/tag-release.sh <version> [--push]` — cut an annotated release tag after checking the changelog section, clean tree, and that HEAD is on `origin/main` (branch-protection friendly). |
 | [changelog-release-notes.sh](./scripts/changelog-release-notes.sh) | `./scripts/changelog-release-notes.sh <version>` — print a version's section from `CHANGELOG.md` (used by the Release workflow). |
 
 ## Using a workflow
@@ -245,14 +245,15 @@ Ideas I plan to add (PRs welcome):
 
 ## Releasing
 
-1. Move entries from `[Unreleased]` into a new `## [x.y.z] — YYYY-MM-DD` block in [`CHANGELOG.md`](./CHANGELOG.md).
+1. Move entries from `[Unreleased]` into a new `## [x.y.z] — YYYY-MM-DD` block in [`CHANGELOG.md`](./CHANGELOG.md), and merge it to `main` via PR (`main` is protected).
 2. Cut and push the tag:
 
    ```bash
+   git switch main && git pull --ff-only
    ./scripts/tag-release.sh x.y.z --push
    ```
 
-   The script refuses if the changelog lacks the section, the tree is dirty, or you are not on `main`.
+   The script refuses if the changelog lacks the section, the tree is dirty, or HEAD is not on `origin/main` — so it is safe under branch protection and will never tag a local-only commit.
 
 3. `.github/workflows/release.yml` runs on the tag, extracts the section with `changelog-release-notes.sh`, and creates the GitHub Release. `validate-repo.sh` also fails CI if any `v*` tag has no changelog section.
 

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Improved
+
+- **`scripts/tag-release.sh`** — works with branch protection: instead of requiring you to be *on* `main`, it verifies HEAD is already contained in `origin/main` (fetched first). Tags can now be cut from `main` or a detached HEAD at the merged commit, and local-only commits are refused. Refactored into a sourceable `main()` and covered by 6 bats tests.
+
 ## [1.3.0] — 2026-11-28
 
 ### Added — Workflows
