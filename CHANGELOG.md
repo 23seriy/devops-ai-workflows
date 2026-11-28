@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added — Workflows
 
+- `/kafka-health` — read-only Kafka health: consumer lag, under-replicated/offline partitions, controller state, disk/retention, topic config risks
+- `/mongo-health` — read-only MongoDB health: replica-set lag, connections, WiredTiger cache, oplog window, index usage and slow queries
 - `/k8s-network-policy-review` — audit NetworkPolicies: default-deny coverage per namespace, over-broad ingress/egress, exposed services without policy
 - `/argocd-app-health` — ArgoCD fleet health: OutOfSync drift, Degraded apps, failed syncs, stuck operations, prune risk
 

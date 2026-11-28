@@ -33,7 +33,8 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | **CI is red** | [`/ci-debug`](./.claude/commands/ci-debug.md) | [`/jenkins-pipeline-review`](./.claude/commands/jenkins-pipeline-review.md), [`/github-actions-review`](./.claude/commands/github-actions-review.md) |
 | **Traffic can't reach a service** | [`/aws-vpc-debug`](./.claude/commands/aws-vpc-debug.md) | [`/dns-debug`](./.claude/commands/dns-debug.md), [`/tls-cert-audit`](./.claude/commands/tls-cert-audit.md) |
 | **A certificate expires / TLS breaks** | [`/tls-cert-audit`](./.claude/commands/tls-cert-audit.md) | [`/dns-debug`](./.claude/commands/dns-debug.md) |
-| **The database is slow or bloated** | [`/postgres-health`](./.claude/commands/postgres-health.md) | [`/redis-health`](./.claude/commands/redis-health.md), [`/db-migration-review`](./.claude/commands/db-migration-review.md) |
+| **The database is slow or bloated** | [`/postgres-health`](./.claude/commands/postgres-health.md) | [`/redis-health`](./.claude/commands/redis-health.md), [`/mongo-health`](./.claude/commands/mongo-health.md), [`/db-migration-review`](./.claude/commands/db-migration-review.md) |
+| **Streaming / Kafka problems** | [`/kafka-health`](./.claude/commands/kafka-health.md) | — |
 | **A Terraform change is risky** | [`/terraform-plan-review`](./.claude/commands/terraform-plan-review.md) | [`/terraform-state-debug`](./.claude/commands/terraform-state-debug.md) |
 | **Security review / hardening** | [`/aws-account-audit`](./.claude/commands/aws-account-audit.md) | [`/k8s-rbac-audit`](./.claude/commands/k8s-rbac-audit.md), [`/secrets-leak-scan`](./.claude/commands/secrets-leak-scan.md), [`/github-actions-review`](./.claude/commands/github-actions-review.md) |
 | **Reduce cost** | [`/k8s-cost-hotspots`](./.claude/commands/k8s-cost-hotspots.md) | [`/aws-cost-quickscan`](./.claude/commands/aws-cost-quickscan.md) |
@@ -97,6 +98,8 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | Workflow | Slash command | Description | Prerequisites |
 | --- | --- | --- | --- |
 | [postgres-health](./.claude/commands/postgres-health.md) | `/postgres-health` | Read-only PostgreSQL health check: bloat, long-running and idle-in-transaction queries, lock waits, replication lag, connection saturation, missing indexes, and autovacuum. | `psql` + a `pg_monitor` role. Optional: `pg_stat_statements`. |
+| [kafka-health](./.claude/commands/kafka-health.md) | `/kafka-health` | Read-only Kafka health: consumer lag, under-replicated/offline partitions, controller state, disk/retention, topic config risks. | Kafka CLI tools. Optional: `kcat`, JMX. |
+| [mongo-health](./.claude/commands/mongo-health.md) | `/mongo-health` | Read-only MongoDB health: replica-set lag, connections, WiredTiger cache, oplog window, index usage, slow queries. | `mongosh` + `clusterMonitor` role. |
 | [redis-health](./.claude/commands/redis-health.md) | `/redis-health` | Read-only Redis health check: memory pressure and eviction, slow log, persistence, replication lag, connection saturation, keyspace, and dangerous config. | `redis-cli` + read access. |
 | [db-migration-review](./.claude/commands/db-migration-review.md) | `/db-migration-review` | Static review of DB migration scripts: locking DDL, long transactions, destructive/irreversible changes, unbatched backfills. Read-only. | Migration file(s). Optional: `sqlfluff`. |
 | [tls-cert-audit](./.claude/commands/tls-cert-audit.md) | `/tls-cert-audit` | Audit TLS across hosts: chain validity, expiry, weak protocols/ciphers, hostname match, HSTS. Read-only. | `openssl`. Optional: `nmap`, `curl`. |
@@ -238,11 +241,9 @@ devops-ai-workflows/
 
 ## Roadmap
 
-The original roadmap is complete (44 workflows shipped). Ideas welcome — open an issue or PR:
+The original roadmap is complete (46 workflows shipped). Ideas welcome — open an issue or PR:
 
 - `/gcp-committed-use-audit` and `/azure-cost-review` — mirror the AWS cost workflows for other clouds
-- `/kafka-health` — consumer lag, under-replicated partitions, disk pressure
-- `/mongo-health` — replica-set status, slow queries, index usage, oplog window
 - `/slo-review` — error-budget burn and SLO review from a metrics export
 
 ## Releasing
