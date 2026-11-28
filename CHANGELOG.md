@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added — Workflows
 
+- `/gcp-committed-use-audit` — GCP CUD coverage & cost hygiene (commitments, expiry, idle resources, labels)
+- `/azure-cost-review` — Azure cost waste & coverage (idle VMs, unattached disks, unused IPs, reservations, tags)
+- `/slo-review` — SLO attainment and error-budget burn (fast/slow windows) from a metrics export
 - `/kafka-health` — read-only Kafka health: consumer lag, under-replicated/offline partitions, controller state, disk/retention, topic config risks
 - `/mongo-health` — read-only MongoDB health: replica-set lag, connections, WiredTiger cache, oplog window, index usage and slow queries
 - `/k8s-network-policy-review` — audit NetworkPolicies: default-deny coverage per namespace, over-broad ingress/egress, exposed services without policy

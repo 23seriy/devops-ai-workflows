@@ -42,7 +42,8 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | **Prepping a release or upgrade** | [`/release-checklist`](./.claude/commands/release-checklist.md) | [`/k8s-upgrade-readiness`](./.claude/commands/k8s-upgrade-readiness.md) |
 | **Found a leak, CVE, or error flood** | [`/iac-secrets-scan`](./.claude/commands/iac-secrets-scan.md) | [`/image-cve-triage`](./.claude/commands/image-cve-triage.md), [`/cve-impact-assessment`](./.claude/commands/cve-impact-assessment.md), [`/log-pattern-extract`](./.claude/commands/log-pattern-extract.md) |
 | **Writing up an incident** | [`/postmortem`](./.claude/commands/postmortem.md) | [`/runbook-from-incident`](./.claude/commands/runbook-from-incident.md) |
-| **Tag coverage / showback** | [`/aws-open-cost-allocation`](./.claude/commands/aws-open-cost-allocation.md) | [`/aws-cost-quickscan`](./.claude/commands/aws-cost-quickscan.md) |
+| **Tag coverage / showback** | [`/aws-open-cost-allocation`](./.claude/commands/aws-open-cost-allocation.md) | [`/aws-cost-quickscan`](./.claude/commands/aws-cost-quickscan.md), [`/gcp-committed-use-audit`](./.claude/commands/gcp-committed-use-audit.md), [`/azure-cost-review`](./.claude/commands/azure-cost-review.md) |
+| **SLOs / reliability review** | [`/slo-review`](./.claude/commands/slo-review.md) | [`/prometheus-query-helper`](./.claude/commands/prometheus-query-helper.md) |
 
 ### Kubernetes
 
@@ -73,6 +74,8 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | [aws-ecs-service-debug](./.claude/commands/aws-ecs-service-debug.md) | `/aws-ecs-service-debug` | Read-only ECS/Fargate service diagnostics: task rollout failures, stopped-task reasons, deployment circuit breaker, target group health, task IAM roles, and logs. | `aws` CLI. Optional: `jq`. |
 | [aws-s3-audit](./.claude/commands/aws-s3-audit.md) | `/aws-s3-audit` | Read-only S3 security & hygiene audit: public access, bucket policies, ACLs, encryption, versioning, lifecycle, logging, and replication. | `aws` CLI. Optional: `jq`. |
 | [aws-open-cost-allocation](./.claude/commands/aws-open-cost-allocation.md) | `/aws-open-cost-allocation` | Compare cost-allocation tag coverage: untagged spend, per-service gaps, inconsistent values, activation status, drift vs policy. Read-only. | `aws` CLI, Cost Explorer. Optional: `jq`. |
+| [gcp-committed-use-audit](./.claude/commands/gcp-committed-use-audit.md) | `/gcp-committed-use-audit` | GCP CUD coverage & cost hygiene: under/over-commitment, expiring commitments, idle resources, label coverage. Read-only. | `gcloud`, billing access. Optional: `bq`. |
+| [azure-cost-review](./.claude/commands/azure-cost-review.md) | `/azure-cost-review` | Azure cost waste & coverage: idle/oversized VMs, unattached disks, unused IPs, reservation gaps, untagged spend. Read-only. | `az` CLI, Cost Management Reader. |
 
 ### IaC
 
@@ -121,6 +124,7 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | [incident-triage](./.claude/commands/incident-triage.md) | `/incident-triage` | Guided first 15 minutes of a production incident: timeline, blast radius, evidence gathering, mitigation suggestions. | Access to affected environment. |
 | [prometheus-query-helper](./.claude/commands/prometheus-query-helper.md) | `/prometheus-query-helper` | Turn a plain-English monitoring intent into a validated PromQL query with rationale, cardinality notes, and an example alert. Read-only. | None. Optional: `curl`, `jq`, a Prometheus URL. |
 | [log-pattern-extract](./.claude/commands/log-pattern-extract.md) | `/log-pattern-extract` | Cluster and rank repeated errors from a large log dump: counts, first/last seen, and redacted samples. Read-only. | Log file. Optional: `jq`. |
+| [slo-review](./.claude/commands/slo-review.md) | `/slo-review` | SLO review from a metrics export: attainment, error-budget burn (fast/slow windows), budget consumers, prioritised plan. Read-only. | SLI export (CSV/JSON). |
 | [postmortem](./.claude/commands/postmortem.md) | `/postmortem` | Blameless post-mortem from a transcript: timeline, impact, root cause, detection, action items. Read-only. | Incident notes/transcript. |
 | [runbook-from-incident](./.claude/commands/runbook-from-incident.md) | `/runbook-from-incident` | Turn a resolved incident into a reusable runbook: symptoms, diagnosis, mitigation, rollback, escalation, verification. Read-only. | Post-mortem/notes. |
 
@@ -241,10 +245,7 @@ devops-ai-workflows/
 
 ## Roadmap
 
-The original roadmap is complete (46 workflows shipped). Ideas welcome — open an issue or PR:
-
-- `/gcp-committed-use-audit` and `/azure-cost-review` — mirror the AWS cost workflows for other clouds
-- `/slo-review` — error-budget burn and SLO review from a metrics export
+The original roadmap is complete (**49 workflows** shipped). This repo is feature-complete for its original scope — new ideas are welcome via issues/PRs.
 
 ## Releasing
 
