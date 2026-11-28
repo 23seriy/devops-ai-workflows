@@ -37,6 +37,7 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | **Reduce cost** | [`/k8s-cost-hotspots`](./.claude/commands/k8s-cost-hotspots.md) | [`/aws-cost-quickscan`](./.claude/commands/aws-cost-quickscan.md) |
 | **Write a query / alert** | [`/prometheus-query-helper`](./.claude/commands/prometheus-query-helper.md) | — |
 | **Prepping a release or upgrade** | [`/release-checklist`](./.claude/commands/release-checklist.md) | [`/k8s-upgrade-readiness`](./.claude/commands/k8s-upgrade-readiness.md) |
+| **Found a leak, CVE, or error flood** | [`/iac-secrets-scan`](./.claude/commands/iac-secrets-scan.md) | [`/image-cve-triage`](./.claude/commands/image-cve-triage.md), [`/log-pattern-extract`](./.claude/commands/log-pattern-extract.md) |
 
 ### Kubernetes
 
@@ -71,6 +72,7 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | --- | --- | --- | --- |
 | [terraform-plan-review](./.claude/commands/terraform-plan-review.md) | `/terraform-plan-review` | Explain a Terraform plan and flag risky changes: destroys, replacements, security group mutations, IAM changes, blast radius. | `terraform plan` output. Optional: `terraform` CLI, `jq`. |
 | [terraform-state-debug](./.claude/commands/terraform-state-debug.md) | `/terraform-state-debug` | Read-only Terraform state diagnostics: locks, drift, orphans, workspace mapping, and backend health. | `terraform` CLI. Optional: `jq`. |
+| [iac-secrets-scan](./.claude/commands/iac-secrets-scan.md) | `/iac-secrets-scan` | Scan IaC (Terraform, Helm, manifests, CI, .env) for hardcoded secrets with redaction and remediation. Read-only. | Optional: `gitleaks`, `trufflehog`. |
 
 ### Containers & CI/CD
 
@@ -81,6 +83,7 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | [release-checklist](./.claude/commands/release-checklist.md) | `/release-checklist` | Pre-release safety gate: scope, deploy order, rollback, tests, monitoring, and communication before production release. | PR/diff summary. Optional: test results, plans, diffs. |
 | [dockerfile-review](./.claude/commands/dockerfile-review.md) | `/dockerfile-review` | Review Dockerfiles for security, size, caching, and best practices. Flags CVE-prone bases, leaked secrets, missing health checks. | Dockerfile(s). Optional: `docker`, `trivy`. |
 | [github-actions-review](./.claude/commands/github-actions-review.md) | `/github-actions-review` | Security & reliability review of GitHub Actions workflows: expression injection, excessive permissions, unpinned actions, `pull_request_target` risks, secret handling, cache poisoning. | Workflow file(s). Optional: `actionlint`, `gh`, `yq`. |
+| [image-cve-triage](./.claude/commands/image-cve-triage.md) | `/image-cve-triage` | Prioritise Trivy/Grype/Snyk image CVEs by exploitability (KEV/EPSS/CVSS) and fix availability, with a batching fix plan. Read-only. | Scan JSON. Optional: `jq`, `curl`. |
 
 ### Networking / Database
 
@@ -98,6 +101,7 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | --- | --- | --- | --- |
 | [secrets-leak-scan](./.claude/commands/secrets-leak-scan.md) | `/secrets-leak-scan` | Scan git repo history for leaked secrets: API keys, passwords, tokens, private keys. Uses gitleaks, trufflehog, or regex fallback. | Git repo. Optional: `gitleaks`, `trufflehog`. |
 | [repo-health](./.claude/commands/repo-health.md) | `/repo-health` | Audit repository hygiene: README, license, CI, branch/release hygiene, tracked secrets, ownership, and automation gaps. | Local git repo. Optional: `gh`, `jq`. |
+| [dependency-upgrade-plan](./.claude/commands/dependency-upgrade-plan.md) | `/dependency-upgrade-plan` | Inventory outdated deps and produce a risk-grouped upgrade plan (safe patch/minor batches, CVE-driven, isolated majors). Read-only. | Manifests. Optional: package managers. |
 
 ### Observability & Incident
 
@@ -105,6 +109,7 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | --- | --- | --- | --- |
 | [incident-triage](./.claude/commands/incident-triage.md) | `/incident-triage` | Guided first 15 minutes of a production incident: timeline, blast radius, evidence gathering, mitigation suggestions. | Access to affected environment. |
 | [prometheus-query-helper](./.claude/commands/prometheus-query-helper.md) | `/prometheus-query-helper` | Turn a plain-English monitoring intent into a validated PromQL query with rationale, cardinality notes, and an example alert. Read-only. | None. Optional: `curl`, `jq`, a Prometheus URL. |
+| [log-pattern-extract](./.claude/commands/log-pattern-extract.md) | `/log-pattern-extract` | Cluster and rank repeated errors from a large log dump: counts, first/last seen, and redacted samples. Read-only. | Log file. Optional: `jq`. |
 
 ### Productivity
 
@@ -229,26 +234,14 @@ Ideas I plan to add (PRs welcome):
 
 - [ ] `/aws-open-cost-allocation` — compare tag coverage across cost allocation reports and accounts
 
-### IaC
-
-- [ ] `/iac-secrets-scan` — repo-wide hardcoded-secret sweep
-
-### Containers & CI/CD
-
-- [ ] `/image-cve-triage` — prioritise CVE scanner output by exploitability + fix availability
-
 ### Observability & incident
 
-- [ ] `/log-pattern-extract` — cluster repeated errors out of a log dump
 - [ ] `/postmortem` — blameless post-mortem from a transcript
 - [ ] `/runbook-from-incident` — turn a resolved incident into a reusable runbook
-
-### Networking / database
 
 ### Security & repo hygiene
 
 - [ ] `/cve-impact-assessment` — given a CVE, check whether your stack is affected
-- [ ] `/dependency-upgrade-plan` — group outdated deps by risk and suggest batching
 
 ## Releasing
 
