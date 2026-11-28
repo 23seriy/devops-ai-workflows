@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Added — Workflows
+
+- `/iac-secrets-scan` — scan IaC (Terraform, Helm, manifests, CI, .env) for hardcoded secrets with redaction and remediation
+- `/image-cve-triage` — prioritise container-image CVEs by exploitability (KEV/EPSS/CVSS) and fix availability with a batching plan
+- `/log-pattern-extract` — cluster and rank repeated errors from a large log dump with counts and redacted samples
+- `/dependency-upgrade-plan` — risk-grouped dependency upgrade plan (safe patch/minor batches, CVE-driven, isolated majors)
+
 ## [1.2.0] — 2026-11-27
 
 ### Added — Prompts
