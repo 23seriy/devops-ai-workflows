@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Added — Docs
+
+- Two more example reports: `/slo-review` and `/iac-secrets-scan` (`docs/examples/`)
+
+### Improved
+
+- **`scripts/validate-repo.sh`** — fails when a CHANGELOG version block repeats a `###` subheading (prevents the "two `### Added` sections" slip); covered by 2 new bats tests
+
 ## [1.5.0] — 2026-11-28
 
 ### Added — Workflows

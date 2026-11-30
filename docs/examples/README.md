@@ -6,5 +6,7 @@ Sample outputs from these workflows, anonymised. Use them to see what you'll get
 | --- | --- |
 | [`/k8s-debug`](../../.claude/commands/k8s-debug.md) | [k8s-debug-example.md](./k8s-debug-example.md) |
 | [`/terraform-plan-review`](../../.claude/commands/terraform-plan-review.md) | [terraform-plan-review-example.md](./terraform-plan-review-example.md) |
+| [`/slo-review`](../../.claude/commands/slo-review.md) | [slo-review-example.md](./slo-review-example.md) |
+| [`/iac-secrets-scan`](../../.claude/commands/iac-secrets-scan.md) | [iac-secrets-scan-example.md](./iac-secrets-scan-example.md) |
 
 All hosts, accounts, and identifiers below are fictional. Reports follow the structure described in each workflow's **Generate report** step.

@@ -150,3 +150,18 @@ EOF
   run_validator
   [ "$status" -eq 0 ]
 }
+
+@test "fails on a duplicate subheading within one CHANGELOG version" {
+  write_workflow good 'Write `./good-reports/x.md`.'
+  printf '## [Unreleased]\n\n### Added\n\n- a\n\n### Added\n\n- b\n' > "$FIXTURE/CHANGELOG.md"
+  run_validator
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Duplicate subheading"* ]]
+}
+
+@test "allows the same subheading in different CHANGELOG versions" {
+  write_workflow good 'Write `./good-reports/x.md`.'
+  printf '## [Unreleased]\n\n### Added\n\n- a\n\n## [1.0.0] — 2026-01-01\n\n### Added\n\n- b\n' > "$FIXTURE/CHANGELOG.md"
+  run_validator
+  [ "$status" -eq 0 ]
+}
