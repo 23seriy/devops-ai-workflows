@@ -211,6 +211,32 @@ check_repo() {
   fi
 
   # ────────────────────────────────────────────────────────────────
+  # No duplicate subheadings within a CHANGELOG version block
+  # ────────────────────────────────────────────────────────────────
+  if [ -f CHANGELOG.md ]; then
+    echo "== CHANGELOG subheadings =="
+    dup_report=$(
+      awk '
+        /^## \[/ { block=$0; delete seen; next }
+        /^### / {
+          if (block == "") next
+          key = block "||" $0
+          if (key in seen) { print block " repeats: " $0; next }
+          seen[key] = 1
+        }' CHANGELOG.md | sort -u
+    )
+    if [ -n "$dup_report" ]; then
+      while IFS= read -r line; do
+        echo "❌ Duplicate subheading — $line"
+        errors=$((errors + 1))
+      done <<<"$dup_report"
+    else
+      echo "✅ No duplicate subheadings in CHANGELOG versions"
+    fi
+    echo ""
+  fi
+
+  # ────────────────────────────────────────────────────────────────
   # Scripts are executable
   # ────────────────────────────────────────────────────────────────
   echo "== Script executability =="

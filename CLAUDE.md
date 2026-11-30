@@ -58,7 +58,7 @@ Before committing:
 ./scripts/validate-repo.sh
 ```
 
-Checks YAML frontmatter on every `.claude/commands/**/*.md` (presence of `description` and `argument-hint`), that each workflow is registered in the README *Available workflows* table, README local links, balanced code fences in all markdown, and script executability. CI (`.github/workflows/ci.yml`) runs the same checks plus markdownlint, shellcheck, and the markdown-link-check action.
+Checks YAML frontmatter on every `.claude/commands/**/*.md` (presence of `description` and `argument-hint`), that each workflow is registered in the README *Available workflows* table, README local links, balanced code fences in all markdown, a report/artifact path in each workflow, the read-only policy (no ungated mutating commands), release-tag/changelog parity, duplicate CHANGELOG subheadings per version, and script executability. CI (`.github/workflows/ci.yml`) runs the same checks plus markdownlint, shellcheck, and the markdown-link-check action.
 
 ## Safety posture for the agent itself
 
