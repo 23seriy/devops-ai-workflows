@@ -1,6 +1,7 @@
 ---
 description: Read-only RBAC audit of a Kubernetes cluster. Surfaces wildcards, cluster-admin bindings, risky verbs, unused roles, and over-privileged service accounts. Produces a Markdown findings report.
 argument-hint: "[NAMESPACE=all]"
+category: kubernetes
 ---
 
 # /k8s-rbac-audit — Kubernetes RBAC Audit

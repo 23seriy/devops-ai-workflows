@@ -8,7 +8,7 @@ setup() {
   mkdir -p "$FIXTURE/.claude/commands" "$FIXTURE/.claude/agents" "$FIXTURE/scripts"
   # Minimal files the validator expects.
   printf '{}' > "$FIXTURE/.claude/settings.json"
-  printf '# readme\n\n[cmd](./.claude/commands/%s.md)\n' "good" > "$FIXTURE/README.md"
+  printf '# readme\n\n## Available workflows\n\n### Kubernetes\n\n| Workflow |\n| --- |\n| [good](./.claude/commands/%s.md) |\n' "good" > "$FIXTURE/README.md"
 }
 
 teardown() {
@@ -16,11 +16,12 @@ teardown() {
 }
 
 write_workflow() {
-  local name=$1 body=$2
+  local name=$1 body=$2 cat=${3:-kubernetes}
   cat > "$FIXTURE/.claude/commands/$name.md" <<EOF
 ---
 description: test workflow
 argument-hint: "X=..."
+category: $cat
 ---
 
 # /$name
@@ -164,4 +165,25 @@ EOF
   printf '## [Unreleased]\n\n### Added\n\n- a\n\n## [1.0.0] — 2026-01-01\n\n### Added\n\n- b\n' > "$FIXTURE/CHANGELOG.md"
   run_validator
   [ "$status" -eq 0 ]
+}
+
+@test "fails when a workflow is missing category frontmatter" {
+  cat > "$FIXTURE/.claude/commands/good.md" <<'MD'
+---
+description: test workflow
+argument-hint: "X=..."
+---
+
+Write `./good-reports/x.md`.
+MD
+  run_validator
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Missing 'category:'"* ]]
+}
+
+@test "fails when a workflow category mismatches its README section" {
+  write_workflow good 'Write `./good-reports/x.md`.' aws
+  run_validator
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Category mismatch for /good"* ]]
 }

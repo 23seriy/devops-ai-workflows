@@ -1,6 +1,7 @@
 ---
 description: Read-only ECS/Fargate service diagnostics — task rollout failures, stopped-task reasons, deployment circuit breaker, target group health, task IAM roles, and logs. Generates a markdown report.
 argument-hint: "CLUSTER=... SERVICE=... [PROFILE=...] [REGION=...] [LOG_MINUTES=60] [REPORT_DIR=...]"
+category: aws
 ---
 
 # /aws-ecs-service-debug — ECS / Fargate Service Diagnostics

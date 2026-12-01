@@ -10,6 +10,7 @@ Thanks for helping grow this collection! The goal is a curated set of **safe, re
    ---
    description: One-sentence summary shown in the slash-command picker.
    argument-hint: "REQUIRED=<value> [OPTIONAL=default]"
+   category: <one of: kubernetes | aws | multicloud | iac | cicd | database | security | observability | productivity>
    ---
 
    # /<name> — Short title
@@ -35,7 +36,7 @@ Thanks for helping grow this collection! The goal is a curated set of **safe, re
 
    ```text
 
-   Both `description` and `argument-hint` are required. `argument-hint` should mirror the Inputs section: required args first, optional in `[brackets]`, separated by spaces. Examples:
+   `description`, `argument-hint`, and `category` are required. `category` must match the README section the workflow is listed under — `validate-repo.sh` enforces it. `argument-hint` should mirror the Inputs section: required args first, optional in `[brackets]`, separated by spaces. Examples:
 
    - `"NAMESPACE=<ns> RELEASE=<name>"`
    - `"[PROFILE=...] [REGION=...] [DEEP=yes|no]"`

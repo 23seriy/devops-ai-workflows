@@ -1,6 +1,7 @@
 ---
 description: Cluster and rank repeated errors out of a large log dump, with counts, first/last seen, and representative samples. Read-only, generates a markdown report.
 argument-hint: "LOG_SOURCE=<file|-> [LEVEL=error|warn|all] [TOP_N=25] [PATTERN_FILE=...] [REPORT_DIR=...]"
+category: observability
 ---
 
 # /log-pattern-extract — Log Pattern Clustering

@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Changed
+
+- Every workflow now carries a `category:` frontmatter field, and `validate-repo.sh` fails when it doesn't match the README table section the workflow is listed under.
+- README gained a **Multi-Cloud Cost** section; `gcp-committed-use-audit`, `azure-cost-review`, and `secrets-leak-scan` moved to their correct sections.
+- Renamed the prompt `prompts/runbook-from-incident.md` → `prompts/runbook-writer.md` to remove the name collision with the `/runbook-from-incident` workflow.
+
 ### Added — Docs
 
 - Two more example reports: `/slo-review` and `/iac-secrets-scan` (`docs/examples/`)

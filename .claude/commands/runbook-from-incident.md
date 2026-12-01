@@ -1,6 +1,7 @@
 ---
 description: Turn resolved incident notes or a post-mortem into a reusable, step-by-step runbook — symptoms, diagnosis commands, mitigation, rollback, escalation, verification. Read-only, generates a markdown report.
 argument-hint: "INPUT=<file|-> [SERVICE=...] [REPORT_DIR=...]"
+category: observability
 ---
 
 # /runbook-from-incident — Runbook Generator

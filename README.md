@@ -74,6 +74,11 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | [aws-ecs-service-debug](./.claude/commands/aws-ecs-service-debug.md) | `/aws-ecs-service-debug` | Read-only ECS/Fargate service diagnostics: task rollout failures, stopped-task reasons, deployment circuit breaker, target group health, task IAM roles, and logs. | `aws` CLI. Optional: `jq`. |
 | [aws-s3-audit](./.claude/commands/aws-s3-audit.md) | `/aws-s3-audit` | Read-only S3 security & hygiene audit: public access, bucket policies, ACLs, encryption, versioning, lifecycle, logging, and replication. | `aws` CLI. Optional: `jq`. |
 | [aws-open-cost-allocation](./.claude/commands/aws-open-cost-allocation.md) | `/aws-open-cost-allocation` | Compare cost-allocation tag coverage: untagged spend, per-service gaps, inconsistent values, activation status, drift vs policy. Read-only. | `aws` CLI, Cost Explorer. Optional: `jq`. |
+
+### Multi-Cloud Cost
+
+| Workflow | Slash command | Description | Prerequisites |
+| --- | --- | --- | --- |
 | [gcp-committed-use-audit](./.claude/commands/gcp-committed-use-audit.md) | `/gcp-committed-use-audit` | GCP CUD coverage & cost hygiene: under/over-commitment, expiring commitments, idle resources, label coverage. Read-only. | `gcloud`, billing access. Optional: `bq`. |
 | [azure-cost-review](./.claude/commands/azure-cost-review.md) | `/azure-cost-review` | Azure cost waste & coverage: idle/oversized VMs, unattached disks, unused IPs, reservation gaps, untagged spend. Read-only. | `az` CLI, Cost Management Reader. |
 
@@ -84,6 +89,7 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | [terraform-plan-review](./.claude/commands/terraform-plan-review.md) | `/terraform-plan-review` | Explain a Terraform plan and flag risky changes: destroys, replacements, security group mutations, IAM changes, blast radius. | `terraform plan` output. Optional: `terraform` CLI, `jq`. |
 | [terraform-state-debug](./.claude/commands/terraform-state-debug.md) | `/terraform-state-debug` | Read-only Terraform state diagnostics: locks, drift, orphans, workspace mapping, and backend health. | `terraform` CLI. Optional: `jq`. |
 | [iac-secrets-scan](./.claude/commands/iac-secrets-scan.md) | `/iac-secrets-scan` | Scan IaC (Terraform, Helm, manifests, CI, .env) for hardcoded secrets with redaction and remediation. Read-only. | Optional: `gitleaks`, `trufflehog`. |
+| [secrets-leak-scan](./.claude/commands/secrets-leak-scan.md) | `/secrets-leak-scan` | Scan git repo history for leaked secrets: API keys, passwords, tokens, private keys. Uses gitleaks, trufflehog, or regex fallback. | Git repo. Optional: `gitleaks`, `trufflehog`. |
 
 ### Containers & CI/CD
 
@@ -112,7 +118,6 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 
 | Workflow | Slash command | Description | Prerequisites |
 | --- | --- | --- | --- |
-| [secrets-leak-scan](./.claude/commands/secrets-leak-scan.md) | `/secrets-leak-scan` | Scan git repo history for leaked secrets: API keys, passwords, tokens, private keys. Uses gitleaks, trufflehog, or regex fallback. | Git repo. Optional: `gitleaks`, `trufflehog`. |
 | [repo-health](./.claude/commands/repo-health.md) | `/repo-health` | Audit repository hygiene: README, license, CI, branch/release hygiene, tracked secrets, ownership, and automation gaps. | Local git repo. Optional: `gh`, `jq`. |
 | [dependency-upgrade-plan](./.claude/commands/dependency-upgrade-plan.md) | `/dependency-upgrade-plan` | Inventory outdated deps and produce a risk-grouped upgrade plan (safe patch/minor batches, CVE-driven, isolated majors). Read-only. | Manifests. Optional: package managers. |
 | [cve-impact-assessment](./.claude/commands/cve-impact-assessment.md) | `/cve-impact-assessment` | Given a CVE, assess stack impact: match packages/images, map to services, prioritise remediation. Read-only. | CVE ID, repos/SBOM. Optional: OSV/EPSS. |
@@ -149,7 +154,7 @@ Reusable system prompts you can paste into any AI agent for common DevOps tasks:
 | [code-review-devops](./prompts/code-review-devops.md) | Reviews IaC / pipeline / Docker / K8s code with a security-first DevOps lens. |
 | [pr-description](./prompts/pr-description.md) | Generates a PR description from a diff: what, why, how, testing, risk, rollback plan. |
 | [explain-like-a-senior](./prompts/explain-like-a-senior.md) | Explains infrastructure code to junior engineers: what it does, why, gotchas, and how it fits together. |
-| [runbook-from-incident](./prompts/runbook-from-incident.md) | Converts incident notes or post-mortems into reusable runbooks with diagnosis, mitigation, escalation, and follow-up steps. |
+| [runbook-writer](./prompts/runbook-writer.md) | Converts incident notes or post-mortems into reusable runbooks with diagnosis, mitigation, escalation, and follow-up steps. |
 | [cost-optimization](./prompts/cost-optimization.md) | Produces a prioritized cloud/cluster savings plan from billing or inventory data, separating hard savings from avoided cost and commitment discounts. |
 | [dora-metrics](./prompts/dora-metrics.md) | Computes/interprets the four DORA metrics from deploy and incident data, with explicit definitions, medians, and data-gap confidence. |
 | [change-advisory](./prompts/change-advisory.md) | Writes an RFC-style change advisory: blast radius, ordered steps, rollback, monitoring, communication, and a clear approve/reject recommendation. |

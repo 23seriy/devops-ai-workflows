@@ -1,6 +1,7 @@
 ---
 description: Read-only Kafka health check — consumer lag, under-replicated and offline partitions, ISR churn, disk pressure, controller issues, and broker config risks. Generates a markdown report.
 argument-hint: "BROKERS=<host:port,...> [GROUP=...] [TOP_N=20] [DEEP=yes|no] [REPORT_DIR=...]"
+category: database
 ---
 
 # /kafka-health — Kafka Cluster Health Diagnostics

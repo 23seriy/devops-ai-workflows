@@ -1,6 +1,7 @@
 ---
 description: Review SLO health from a metrics export — error-budget burn rate, fast/slow burn alerts, attainment, and a prioritised reliability plan. Read-only analysis, generates a markdown report.
 argument-hint: "INPUT=<file|-> [WINDOW=28d] [BUDGET_TARGET=99.9] [SERVICE=...] [REPORT_DIR=...]"
+category: observability
 ---
 
 # /slo-review — SLO & Error-Budget Review

@@ -1,6 +1,7 @@
 ---
 description: Read-only S3 security and hygiene audit — public access, bucket policies, ACLs, encryption, versioning, lifecycle, logging, and replication. Generates a markdown report.
 argument-hint: "[BUCKET=...] [PROFILE=...] [REGION=...] [DEEP=yes|no] [REPORT_DIR=...]"
+category: aws
 ---
 
 # /aws-s3-audit — S3 Bucket Security & Hygiene Audit

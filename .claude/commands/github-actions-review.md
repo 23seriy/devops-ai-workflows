@@ -1,6 +1,7 @@
 ---
 description: Security and reliability review of GitHub Actions workflow files — untrusted input injection, excessive permissions, unpinned actions, pull_request_target risks, secret handling, and cache poisoning. Read-only static analysis.
 argument-hint: "WORKFLOW_PATH=<file|glob|dir> [REPO_ROOT=...] [DEEP=yes|no] [REPORT_DIR=...]"
+category: cicd
 ---
 
 # /github-actions-review — GitHub Actions Security & Reliability Review

@@ -1,6 +1,7 @@
 ---
 description: Diagnose Kubernetes storage issues top-down: pod → PVC → PV → StorageClass → CSI driver → node disk pressure. Read-only, generates a markdown report.
 argument-hint: "NAMESPACE=... [CONTEXT=...] [POD=...] [PVC=...] [REPORT_DIR=...]"
+category: kubernetes
 ---
 
 # /k8s-storage-debug — Kubernetes Storage Stack Debugger

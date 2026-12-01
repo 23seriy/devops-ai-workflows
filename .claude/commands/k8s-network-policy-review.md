@@ -1,6 +1,7 @@
 ---
 description: Audit Kubernetes NetworkPolicies for default-deny coverage, over-broad ingress/egress rules, and unprotected namespaces/workloads. Read-only, generates a markdown report.
 argument-hint: "[NAMESPACE=all] [CONTEXT=...] [REPORT_DIR=...]"
+category: kubernetes
 ---
 
 # /k8s-network-policy-review — NetworkPolicy Coverage & Risk Audit

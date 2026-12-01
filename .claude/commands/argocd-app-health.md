@@ -1,6 +1,7 @@
 ---
 description: Diagnose ArgoCD application health across Sync and Healthy status — OutOfSync drift, degraded workloads, sync failures, and orphaned resources. Read-only, generates a markdown report.
 argument-hint: "[NAMESPACE=argocd] [APP=...] [CONTEXT=...] [REPORT_DIR=...]"
+category: kubernetes
 ---
 
 # /argocd-app-health — ArgoCD Application Health
