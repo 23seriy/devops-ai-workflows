@@ -1,6 +1,7 @@
 ---
 description: Read-only Redis health check — memory pressure and eviction, slow log, persistence (RDB/AOF), replication lag, connection saturation, keyspace hotspots, and dangerous config. Generates a markdown report.
 argument-hint: "REDIS_ENV=<VAR_NAME> [DB=0] [TOP_N=20] [DEEP=yes|no] [REPORT_DIR=...]"
+category: database
 ---
 
 # /redis-health — Redis Health Diagnostics

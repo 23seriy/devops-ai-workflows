@@ -1,6 +1,7 @@
 ---
 description: Read-only MongoDB health check — replica-set status, member lag, connection saturation, slow queries, index usage, cache pressure, and oplog window. Generates a markdown report.
 argument-hint: "MONGO_ENV=<VAR_NAME> [DB=admin] [TOP_N=20] [DEEP=yes|no] [REPORT_DIR=...]"
+category: database
 ---
 
 # /mongo-health — MongoDB Health Diagnostics

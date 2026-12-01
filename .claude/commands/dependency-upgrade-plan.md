@@ -1,6 +1,7 @@
 ---
 description: Inventory outdated dependencies across a repo and produce a risk-grouped upgrade plan — batchable patch/minor bumps, risky majors, and CVEs to prioritise. Read-only analysis.
 argument-hint: "REPO_PATH=<dir> [ECOSYSTEM=auto|npm|pip|go|maven|cargo|bundler] [INCLUDE_DEV=yes|no] [REPORT_DIR=...]"
+category: security
 ---
 
 # /dependency-upgrade-plan — Dependency Upgrade Planning

@@ -1,6 +1,7 @@
 ---
 description: Read-only PostgreSQL health check — bloat, long-running and idle-in-transaction queries, lock waits, replication lag, connection saturation, missing indexes, and autovacuum. Generates a markdown report.
 argument-hint: "CONN_ENV=<VAR_NAME> [DATABASE=postgres] [TOP_N=20] [DEEP=yes|no] [REPORT_DIR=...]"
+category: database
 ---
 
 # /postgres-health — PostgreSQL Health Diagnostics

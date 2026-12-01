@@ -1,6 +1,7 @@
 ---
 description: Fetch your open Jira issues from a project and save a timestamped markdown snapshot to ~/src/my_tasks/YYYY-MM-DD-HHMM.md.
 argument-hint: "[PROJECT=<key>] [OUTPUT_DIR=~/src/my_tasks]"
+category: productivity
 ---
 
 # /jira-my-tasks — My Open Jira Tasks

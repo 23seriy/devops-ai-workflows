@@ -1,6 +1,7 @@
 ---
 description: Diagnose DNS resolution across multiple resolvers — authoritative answers, record consistency, propagation, CNAME chains, and basic DNSSEC posture. Read-only, generates a markdown report.
 argument-hint: "NAME=<fqdn> [TYPE=A|AAAA|CNAME|MX|TXT|NS|SOA] [RESOLVERS=...] [REPORT_DIR=...]"
+category: database
 ---
 
 # /dns-debug — DNS Resolution Diagnostics

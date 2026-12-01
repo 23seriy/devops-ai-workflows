@@ -1,6 +1,7 @@
 ---
 description: Read-only EKS cluster diagnostics — node groups, OIDC, add-ons, IAM roles for service accounts, networking, logging, and version skew. Generates a markdown report.
 argument-hint: "CLUSTER=... [PROFILE=...] [REGION=...] [REPORT_DIR=...]"
+category: aws
 ---
 
 # /aws-eks-debug — EKS Cluster Diagnostics

@@ -128,6 +128,50 @@ check_repo() {
   echo ""
 
   # ────────────────────────────────────────────────────────────────
+  # Workflow category frontmatter matches the README section it's listed under
+  # ────────────────────────────────────────────────────────────────
+  echo "== Workflow categories =="
+  cat_mismatch=0
+  while IFS= read -r file; do
+    name=$(basename "$file" .md)
+    fm=$(awk '/^---$/{c++; if (c==2) exit; next} c==1' "$file")
+    cat=$(grep -E '^category:' <<<"$fm" | head -1 | sed -E 's/^category:[[:space:]]*//' || true)
+    if [ -z "$cat" ]; then
+      echo "❌ Missing 'category:' in frontmatter: $file"
+      cat_mismatch=$((cat_mismatch + 1)); errors=$((errors + 1)); continue
+    fi
+    # Find the README *table row* for this workflow, then the last "### "
+    # heading above it. Table rows start with "| [<name>](./.claude/...)" — this
+    # skips the scenario index, which also links to workflows.
+    row_line=$(grep -nF "| [${name}](./.claude/commands/${name}.md)" README.md | head -1 | cut -d: -f1 || true)
+    if [ -z "$row_line" ]; then
+      # registration check above already reported a missing row
+      continue
+    fi
+    section=$(head -n "$row_line" README.md | grep '^### ' | tail -1 | sed -E 's/^###[[:space:]]+//')
+    section_slug=$(printf '%s' "$section" | tr '[:upper:]' '[:lower:]' \
+      | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')
+    case "$section_slug" in
+      aws-cloud)              want=aws ;;
+      multi-cloud-cost)       want=multicloud ;;
+      kubernetes)             want=kubernetes ;;
+      iac)                    want=iac ;;
+      containers-ci-cd)       want=cicd ;;
+      networking-database)    want=database ;;
+      security)               want=security ;;
+      observability-incident) want=observability ;;
+      productivity)           want=productivity ;;
+      *)                      want="$section_slug" ;;
+    esac
+    if [ "$cat" != "$want" ]; then
+      echo "❌ Category mismatch for /$name: frontmatter 'category: $cat' but listed under '$section' (expected '$want')"
+      cat_mismatch=$((cat_mismatch + 1)); errors=$((errors + 1))
+    fi
+  done < <(find .claude/commands -name '*.md' | sort)
+  [ "$cat_mismatch" -eq 0 ] && echo "✅ Workflow categories match README sections"
+  echo ""
+
+  # ────────────────────────────────────────────────────────────────
   # Balanced code fences in docs (catches examples that swallow the page)
   # ────────────────────────────────────────────────────────────────
   echo "== Code fence balance =="

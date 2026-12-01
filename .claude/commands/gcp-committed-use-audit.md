@@ -1,6 +1,7 @@
 ---
 description: Audit GCP committed-use discount (CUD) coverage and cost allocation — under-covered services, expiring commitments, idle/zombie resources, and label coverage. Read-only, generates a markdown report.
 argument-hint: "[PROJECT=...] [BILLING_ACCOUNT=...] [LOOKBACK_DAYS=30] [REQUIRED_LABELS=env,team,cost-center] [REPORT_DIR=...]"
+category: multicloud
 ---
 
 # /gcp-committed-use-audit — GCP CUD Coverage & Cost Hygiene

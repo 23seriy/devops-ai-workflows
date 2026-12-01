@@ -1,6 +1,7 @@
 ---
 description: Audit TLS certificates across a list of hosts — chain validity, expiry, weak protocols/ciphers, hostname match, and revocation posture. Read-only, generates a markdown report.
 argument-hint: "HOSTS=<file|comma-list> [PORT=443] [WARN_DAYS=30] [SNI=yes|no] [REPORT_DIR=...]"
+category: database
 ---
 
 # /tls-cert-audit — TLS Certificate & Configuration Audit

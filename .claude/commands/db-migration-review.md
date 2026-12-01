@@ -1,6 +1,7 @@
 ---
 description: Review database migration scripts for risky patterns — locking DDL, long transactions, irreversible down-migrations, destructive column changes, and missing concurrent/batched strategies. Read-only static analysis.
 argument-hint: "MIGRATION_PATH=<file|dir> [DIALECT=auto|postgres|mysql|sqlite] [DEEP=yes|no] [REPORT_DIR=...]"
+category: database
 ---
 
 # /db-migration-review — Database Migration Risk Review

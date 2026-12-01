@@ -1,6 +1,7 @@
 ---
 description: Compare AWS cost allocation tag coverage across accounts and services — untagged spend, conflicting values, missing activation, and drift vs a required tag policy. Read-only, generates a markdown report.
 argument-hint: "[PROFILE=...] [REGION=...] [REQUIRED_TAGS=Environment,Team,CostCenter] [LOOKBACK_DAYS=30] [REPORT_DIR=...]"
+category: aws
 ---
 
 # /aws-open-cost-allocation — Cost Allocation Tag Coverage

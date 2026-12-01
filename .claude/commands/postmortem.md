@@ -1,6 +1,7 @@
 ---
 description: Produce a blameless post-mortem from an incident transcript, notes, or chat log — timeline, impact, root cause, detection, and action items. Read-only, generates a markdown report.
 argument-hint: "INPUT=<file|-> [SEVERITY=SEV1|SEV2|SEV3] [SERVICE=...] [REPORT_DIR=...]"
+category: observability
 ---
 
 # /postmortem — Blameless Post-Mortem Writer

@@ -1,6 +1,7 @@
 ---
 description: Read-only Lambda function diagnostics — errors, throttles, duration, DLQ, VPC/ENI, concurrency, layers, and CloudWatch logs. Generates a markdown report.
 argument-hint: "FUNCTION=... [PROFILE=...] [REGION=...] [LOG_MINUTES=60] [REPORT_DIR=...]"
+category: aws
 ---
 
 # /aws-lambda-debug — Lambda Function Diagnostics

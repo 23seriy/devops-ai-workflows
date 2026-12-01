@@ -1,6 +1,7 @@
 ---
 description: Read-only RDS/Aurora diagnostics — instance health, events, parameter groups, replication lag, storage, backups, and security posture. Generates a markdown report.
 argument-hint: "DB_IDENTIFIER=... [PROFILE=...] [REGION=...] [REPORT_DIR=...]"
+category: aws
 ---
 
 # /aws-rds-health — RDS/Aurora Health Diagnostics

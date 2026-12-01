@@ -1,6 +1,7 @@
 ---
 description: Turn a plain-English monitoring intent into a validated PromQL query with rationale, cardinality notes, and example alerts. Read-only, generates a markdown report.
 argument-hint: "INTENT=\"<what you want to measure>\" [PROM_URL=...] [METRIC_HINT=...] [REPORT_DIR=...]"
+category: observability
 ---
 
 # /prometheus-query-helper — Intent → PromQL

@@ -1,6 +1,7 @@
 ---
 description: Review Azure spend for waste and coverage — idle/oversized VMs, unattached disks, unused public IPs, reservation/savings-plan gaps, and untagged spend. Read-only, generates a markdown report.
 argument-hint: "[SUBSCRIPTION=...] [LOOKBACK_DAYS=30] [REQUIRED_TAGS=env,team,cost-center] [REPORT_DIR=...]"
+category: multicloud
 ---
 
 # /azure-cost-review — Azure Cost Waste & Coverage Review

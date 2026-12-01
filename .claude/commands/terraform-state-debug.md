@@ -1,6 +1,7 @@
 ---
 description: Read-only Terraform state diagnostics — state locks, drift, orphans, workspace mapping, and backend health. Generates a markdown report.
 argument-hint: "WORKDIR=<path> [WORKSPACE=default] [ENV_FILE=...] [DEEP=yes|no] [REPORT_DIR=...]"
+category: iac
 ---
 
 # /terraform-state-debug — Terraform State Diagnostics

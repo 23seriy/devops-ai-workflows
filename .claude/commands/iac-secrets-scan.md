@@ -1,6 +1,7 @@
 ---
 description: Scan infrastructure-as-code for hardcoded secrets — Terraform, Helm, K8s manifests, CI configs, and .env files — with redaction and remediation guidance. Read-only, generates a markdown report.
 argument-hint: "PATH=<dir> [INCLUDE=*.tf,*.yaml,...] [EXCLUDE=...] [ENTROPY=yes|no] [REPORT_DIR=...]"
+category: iac
 ---
 
 # /iac-secrets-scan — Infrastructure-as-Code Secret Sweep
