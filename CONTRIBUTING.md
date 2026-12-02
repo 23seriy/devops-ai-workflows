@@ -20,6 +20,7 @@ Thanks for helping grow this collection! The goal is a curated set of **safe, re
    ## Prerequisites
    - Tool X installed
    - Access Y configured
+   - `python3` if the workflow parses JSON/CSV/log output (note it explicitly)
 
    ## Inputs
    - **VAR_NAME** — meaning. Default: ...

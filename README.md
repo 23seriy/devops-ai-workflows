@@ -8,6 +8,8 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 [![Latest release](https://img.shields.io/github/v/release/23seriy/devops-ai-workflows?sort=semver)](https://github.com/23seriy/devops-ai-workflows/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
+**New here? Start with [Getting started](./docs/getting-started.md).**
+
 ## What's inside
 
 | Folder | Purpose | Audience |
@@ -234,7 +236,9 @@ devops-ai-workflows/
 │   ├── dependabot.yml       # Weekly GitHub Actions updates
 │   ├── CODEOWNERS
 │   └── PULL_REQUEST_TEMPLATE.md
-├── docs/examples/           # Anonymised sample reports
+├── docs/
+│   ├── getting-started.md   # 5-minute onboarding
+│   └── examples/            # Anonymised sample reports
 ├── prompts/                 # Reusable LLM prompts
 ├── rules/                   # Editor/agent rule files (auto-loaded via CLAUDE.md)
 ├── scripts/                 # Standalone shell helpers

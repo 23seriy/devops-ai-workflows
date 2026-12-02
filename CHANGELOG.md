@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Added — Docs
+
+- `docs/getting-started.md` — a linear onboarding path (requirements → pick a workflow → run → find the report → guardrails), linked from the top of the README
+- `python3` documented as a prerequisite in `CONTRIBUTING.md` (9 workflows require it)
+
 ## [1.6.0] — 2026-12-01
 
 ### Changed
