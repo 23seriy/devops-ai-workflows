@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Changed
 
+- **`scripts/validate-repo.sh`** is now a thin dispatcher over `scripts/checks/` (`workflows.sh`, `docs.sh`, `policy.sh`, `repo.sh`). Each check is an isolated function that returns its own failure count, so checks can be tested and evolved independently. Behaviour and output are unchanged.
+- Shellcheck (CI and the validator) now also covers `scripts/checks/*.sh`.
 - Every workflow now carries a `category:` frontmatter field, and `validate-repo.sh` fails when it doesn't match the README table section the workflow is listed under.
 - README gained a **Multi-Cloud Cost** section; `gcp-committed-use-audit`, `azure-cost-review`, and `secrets-leak-scan` moved to their correct sections.
 - Renamed the prompt `prompts/runbook-from-incident.md` → `prompts/runbook-writer.md` to remove the name collision with the `/runbook-from-incident` workflow.

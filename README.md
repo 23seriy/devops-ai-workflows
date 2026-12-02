@@ -181,7 +181,7 @@ Standalone shell utilities referenced by workflows or useful on their own:
 | [k8s-snapshot.sh](./scripts/k8s-snapshot.sh) | `./k8s-snapshot.sh [namespace\|all] [output-dir]` — dump cluster state (nodes, pods, events, services, top) to a timestamped Markdown file. |
 | [aws-whoami.sh](./scripts/aws-whoami.sh) | `./aws-whoami.sh [profile]` — quick AWS identity check: caller, region, account alias, org, SSO role. |
 | [stale-branches.sh](./scripts/stale-branches.sh) | `./stale-branches.sh [days] [--remote]` — list git branches older than N days with last commit info. |
-| [validate-repo.sh](./scripts/validate-repo.sh) | `./scripts/validate-repo.sh` — validate frontmatter, README registration, report paths, read-only policy, fence balance, release-tag/changelog parity, plus optional lint. |
+| [validate-repo.sh](./scripts/validate-repo.sh) | `./scripts/validate-repo.sh` — orchestrates the modules in [`scripts/checks/`](./scripts/checks): frontmatter, README registration, report paths, read-only policy, fence balance, release-tag/changelog parity, plus optional lint. |
 | [tag-release.sh](./scripts/tag-release.sh) | `./scripts/tag-release.sh <version> [--push]` — cut an annotated release tag after checking the changelog section, clean tree, and that HEAD is on `origin/main` (branch-protection friendly). |
 | [changelog-release-notes.sh](./scripts/changelog-release-notes.sh) | `./scripts/changelog-release-notes.sh <version>` — print a version's section from `CHANGELOG.md` (used by the Release workflow). |
 
@@ -237,7 +237,9 @@ devops-ai-workflows/
 ├── docs/examples/           # Anonymised sample reports
 ├── prompts/                 # Reusable LLM prompts
 ├── rules/                   # Editor/agent rule files (auto-loaded via CLAUDE.md)
-├── scripts/                 # Standalone shell helpers + tests/
+├── scripts/                 # Standalone shell helpers
+│   ├── checks/              # Validator check modules (sourced)
+│   └── tests/               # bats tests
 ├── AGENTS.md                # Cross-tool agent instructions (Codex/Cursor/…)
 ├── CHANGELOG.md
 ├── CLAUDE.md                # Claude Code project instructions
