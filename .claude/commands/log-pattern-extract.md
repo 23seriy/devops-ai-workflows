@@ -61,12 +61,10 @@ If zero lines match, say so explicitly (the file may use a different level forma
 Strip the values that vary between occurrences so identical *shapes* collapse: timestamps, UUIDs, IPs, hex, numbers, quoted strings, and long paths.
 
 ```bash
-norm='s/[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9:.]+Z?//g; s/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/<UUID>/Ig; s/\b[0-9]{1,3}(\.[0-9]{1,3}){3}\b/<IP>/g; s/\b[0-9a-f]{16,}\b/<HEX>/Ig; s/\b[0-9]+\b/<N>/g; s/"[^"]*"/"<STR>"/g'
-
-sed -E "$norm" /tmp/log-error-lines.$$ \
-  | sed -E 's/^[^ ]+[ T][0-9:.]+ //' \
-  | sort | uniq -c | sort -rn | head -"${TOP_N:-25}"
+./scripts/log-pattern-extract.sh "$src" "${TOP_N:-25}" "${LEVEL:-error}"
 ```
+
+The normalisation + histogram live in [`scripts/log-pattern-extract.sh`](../scripts/log-pattern-extract.sh) (covered by smoke tests): it masks timestamps, UUIDs, IPs, hex, numbers, and quoted strings, then prints `count<TAB>pattern` sorted by frequency.
 
 This gives a ranked histogram of message shapes. For each top shape, pull one representative original line and its first/last timestamps:
 

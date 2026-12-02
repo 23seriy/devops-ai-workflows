@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Added — Tests
+
+- **Smoke tests** (`scripts/tests/smoke.bats`) for the parsing logic workflows depend on, so a refactor can't silently break a report.
+- Parsers extracted into tested scripts: `kafka-partition-report.sh`, `log-pattern-extract.sh`, `slo-report.py` (the workflows now call these instead of inline `awk`/`python3`).
+- `scripts/tests/fixtures/` with sample Kafka describe output, SLI CSV, and an app log.
+
 ### Added — Docs
 
 - `docs/getting-started.md` — a linear onboarding path (requirements → pick a workflow → run → find the report → guardrails), linked from the top of the README

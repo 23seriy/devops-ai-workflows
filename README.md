@@ -186,6 +186,9 @@ Standalone shell utilities referenced by workflows or useful on their own:
 | [validate-repo.sh](./scripts/validate-repo.sh) | `./scripts/validate-repo.sh` — orchestrates the modules in [`scripts/checks/`](./scripts/checks): frontmatter, README registration, report paths, read-only policy, fence balance, release-tag/changelog parity, plus optional lint. |
 | [tag-release.sh](./scripts/tag-release.sh) | `./scripts/tag-release.sh <version> [--push]` — cut an annotated release tag after checking the changelog section, clean tree, and that HEAD is on `origin/main` (branch-protection friendly). |
 | [changelog-release-notes.sh](./scripts/changelog-release-notes.sh) | `./scripts/changelog-release-notes.sh <version>` — print a version's section from `CHANGELOG.md` (used by the Release workflow). |
+| [kafka-partition-report.sh](./scripts/kafka-partition-report.sh) | `kafka-topics.sh --describe \| ./scripts/kafka-partition-report.sh` — flag under-replicated/offline partitions (used by `/kafka-health`). |
+| [log-pattern-extract.sh](./scripts/log-pattern-extract.sh) | `./scripts/log-pattern-extract.sh <log> [top_n] [level]` — cluster repeated error shapes (used by `/log-pattern-extract`). |
+| [slo-report.py](./scripts/slo-report.py) | `./scripts/slo-report.py <sli.csv> [--mode attain\|burn\|breakdown]` — SLO attainment, burn, budget consumers (used by `/slo-review`). |
 
 ## Using a workflow
 
@@ -243,7 +246,7 @@ devops-ai-workflows/
 ├── rules/                   # Editor/agent rule files (auto-loaded via CLAUDE.md)
 ├── scripts/                 # Standalone shell helpers
 │   ├── checks/              # Validator check modules (sourced)
-│   └── tests/               # bats tests
+│   └── tests/               # bats tests + fixtures/
 ├── AGENTS.md                # Cross-tool agent instructions (Codex/Cursor/…)
 ├── CHANGELOG.md
 ├── CLAUDE.md                # Claude Code project instructions
