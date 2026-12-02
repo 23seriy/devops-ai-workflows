@@ -77,3 +77,31 @@ check_workflow_sections() {
   echo ""
   return "$errors"
 }
+
+# A workflow with a required argument must say so in argument-hint (mark it
+# "(required)" and, by convention, in a "## Inputs" table with a Required
+# column) and must carry an explicit "before starting"/"ask the user" gate.
+# That is what makes a bare `/command` stop and ask instead of guessing.
+check_required_inputs_declared() {
+  echo "== Required inputs =="
+  local errors=0 file hint gate
+  while IFS= read -r file; do
+    hint=$(awk '/^argument-hint:/{sub(/^argument-hint:[[:space:]]*/,""); print; exit}' "$file")
+    case $hint in
+      *required*)
+        gate=$(grep -cE '(stop|do not (begin|start|proceed)) before|must ask .*before|ask the user .*before' "$file")
+        if [ "$gate" -eq 0 ]; then
+          echo "❌ Required input declared but no ask-before-starting gate: $file"
+          errors=$((errors + 1))
+        fi
+        if ! grep -qE '^\|[[:space:]]*Input[[:space:]]*\|.*Required' "$file"; then
+          echo "❌ Required input declared but no Inputs table with a Required column: $file"
+          errors=$((errors + 1))
+        fi
+        ;;
+    esac
+  done < <(find .claude/commands -name '*.md' | sort)
+  [ "$errors" -eq 0 ] && echo "✅ Required-input workflows declare the gate"
+  echo ""
+  return "$errors"
+}

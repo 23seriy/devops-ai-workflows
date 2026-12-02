@@ -285,3 +285,29 @@ MD
   [ "$status" -ne 0 ]
   [[ "$output" == *"Missing '## Safety rules' section"* ]]
 }
+
+@test "a workflow with a required input needs an ask-before-starting gate" {
+  write_workflow good '`WORKFLOW_PATH` is required; write `./good-reports/x.md`.'
+  sed -i.bak 's/^argument-hint: .*/argument-hint: "X=... (required) [REPORT_DIR=...]"/' \
+    "$FIXTURE/.claude/commands/good.md"
+  printf '\n| Input | Required |\n| --- | --- |\n| `X` | yes |\n' >> "$FIXTURE/.claude/commands/good.md"
+  run_validator
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"no ask-before-starting gate"* ]]
+}
+
+@test "a required input with a gate and Inputs table passes" {
+  write_workflow good '## Inputs
+
+Ask the user for the following and stop before Step 1 if it is missing.
+
+| Input | Required | Default |
+|---|---|---|
+| `X` | yes | — |
+
+Write `./good-reports/x.md`.'
+  sed -i.bak 's/^argument-hint: .*/argument-hint: "X=... (required) [REPORT_DIR=...]"/' \
+    "$FIXTURE/.claude/commands/good.md"
+  run_validator
+  [ "$status" -eq 0 ]
+}

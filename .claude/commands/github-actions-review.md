@@ -1,6 +1,6 @@
 ---
 description: Security and reliability review of GitHub Actions workflow files — untrusted input injection, excessive permissions, unpinned actions, pull_request_target risks, secret handling, and cache poisoning. Read-only static analysis.
-argument-hint: "WORKFLOW_PATH=<file|glob|dir> [REPO_ROOT=...] [DEEP=yes|no] [LEARNING=yes|no] [REPORT_DIR=...]"
+argument-hint: "WORKFLOW_PATH=<file|glob|dir> (required) [REPO_ROOT=...] [DEEP=yes|no] [LEARNING=yes|no] [REPORT_DIR=...]"
 category: cicd
 ---
 
@@ -25,11 +25,33 @@ Static analysis of GitHub Actions workflow files (`.github/workflows/*.yml`) for
 
 ## Inputs
 
-- **WORKFLOW_PATH** — path to a workflow file, glob, or directory. A directory is searched recursively for `*.yml` / `*.yaml`. If absent, discover and **ask** before proceeding.
-- **REPO_ROOT** — repository root for resolving referenced local actions (`./.github/actions/...`). Default: nearest `.git` ancestor.
-- **DEEP** — `yes` also reviews referenced composite/local actions and reusable workflows. Default: `no`.
-- **LEARNING** — `yes` adds the "Learning path" section (docs links + the highest-leverage next change) to the report. Default: `no`.
-- **REPORT_DIR** — report output directory. Default: `./github-actions-review-reports`.
+### Step 0 — Resolve inputs before doing any work
+
+**This is a hard gate.** If the invocation has no arguments (bare `/github-actions-review`), or any required input is missing, **stop before Step 1** and ask in one short block:
+
+> Run `/github-actions-review` with:
+>
+> - **WORKFLOW_PATH** (required) — the workflow file/dir to review. Detected: `.github/workflows/validate.yml` *(suggest; still confirm)*.
+> - **REPO_ROOT** (optional) — default: nearest `.git` ancestor.
+> - **DEEP** (optional) — `yes` to also review local/composite actions. Default: `no`.
+> - **LEARNING** (optional) — `yes` to add the docs-linked Learning path. Default: `no`.
+> - **REPORT_DIR** (optional) — default: `./github-actions-review-reports`.
+
+Rules for the gate:
+
+- Do **not** begin discovery, grep, or analysis until `WORKFLOW_PATH` is supplied or the user explicitly says "use the detected file".
+- If `WORKFLOW_PATH` was passed, echo the resolved inputs back in one line and proceed without asking again.
+- If the repo has no workflow files at all, say so and ask whether to review what *is* there (Dependabot config, Dockerfiles, build scripts) instead of returning "nothing to do".
+
+| Input | Required | Default |
+| --- | --- | --- |
+| `WORKFLOW_PATH` | ✅ | — (must be asked) |
+| `REPO_ROOT` | — | nearest `.git` ancestor |
+| `DEEP` | — | `no` |
+| `LEARNING` | — | `no` |
+| `REPORT_DIR` | — | `./github-actions-review-reports` |
+
+`WORKFLOW_PATH` accepts a file, glob, or directory (searched recursively for `*.yml` / `*.yaml`). `DEEP=yes` also reviews referenced composite/local actions and reusable workflows.
 
 ---
 
