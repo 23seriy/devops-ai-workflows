@@ -43,6 +43,8 @@ Thanks for helping grow this collection! The goal is a curated set of **safe, re
    - `"[PROFILE=...] [REGION=...] [DEEP=yes|no]"`
    - `"POLICY_ARN=... | PRINCIPAL_ARN=... | POLICY_FILE=path"`
 
+   **Required inputs must be declared, not assumed.** If the workflow cannot run without an input, mark it `(required)` in `argument-hint`, add an `## Inputs` table with a `Required` column, and tell the model to **stop and ask** before starting when it is missing. A bare `/command` must prompt, not guess. `validate-repo.sh` enforces this (`check_required_inputs_declared`).
+
    Do not add editor-specific keys (`auto_execution_mode`, `model_provider`, etc.) — `validate-repo.sh` rejects them.
 
 2. **Register it** in the *Available workflows* table in [`README.md`](./README.md). `validate-repo.sh` fails if a workflow file is not listed there.

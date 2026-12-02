@@ -48,6 +48,7 @@ check_repo() {
     check_code_fences \
     check_workflow_reports \
     check_workflow_sections \
+    check_required_inputs_declared \
     check_read_only_policy \
     check_release_tags_documented \
     check_changelog_subheadings \
