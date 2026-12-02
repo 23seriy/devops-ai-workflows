@@ -61,7 +61,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y shellcheck
 
       - name: Run shellcheck
-        run: shellcheck scripts/*.sh
+        run: shellcheck scripts/*.sh scripts/checks/*.sh
 
   actions-lint:
     name: Lint workflow files

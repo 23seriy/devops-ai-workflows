@@ -21,6 +21,7 @@ The repo's own safety posture applies to anything done in this repo too — thes
 - `prompts/` — reusable system prompts for any LLM (incident-commander, postmortem-writer, etc.).
 - `rules/` — agent-agnostic safety rule sets imported above. Downstream repos can load these the same way (e.g. `@rules/kubernetes.md`).
 - `scripts/` — standalone bash helpers (`k8s-snapshot.sh`, `aws-whoami.sh`, `stale-branches.sh`, `validate-repo.sh`).
+- `scripts/checks/` — the validator's individual checks (`workflows.sh`, `docs.sh`, `policy.sh`, `repo.sh`), each a function returning its failure count; `validate-repo.sh` sources and runs them.
 
 ## Slash command frontmatter
 
