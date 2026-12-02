@@ -26,7 +26,15 @@ category: $cat
 
 # /$name
 
+## Prerequisites
+
+- none
+
 $body
+
+## Safety rules
+
+- read-only
 EOF
 }
 
@@ -186,4 +194,51 @@ MD
   run_validator
   [ "$status" -ne 0 ]
   [[ "$output" == *"Category mismatch for /good"* ]]
+}
+
+@test "fails when a workflow lacks a Safety section" {
+  write_workflow good 'Write `./good-reports/x.md`.'
+  # strip the Safety section the fixture does not have; simulate a missing one
+  cat > "$FIXTURE/.claude/commands/good.md" <<'MD'
+---
+description: test workflow
+argument-hint: "X=..."
+category: kubernetes
+---
+
+## Prerequisites
+
+- none
+
+## Step 1
+
+Write `./good-reports/x.md`.
+MD
+  run_validator
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Missing '## Safety rules' section"* ]]
+}
+
+@test "passes when a workflow documents prerequisites, safety, and output" {
+  cat > "$FIXTURE/.claude/commands/good.md" <<'MD'
+---
+description: test workflow
+argument-hint: "X=..."
+category: kubernetes
+---
+
+## Prerequisites
+
+- none
+
+## Step 1
+
+Write `./good-reports/x.md` to **REPORT_DIR**.
+
+## Safety rules
+
+- read-only
+MD
+  run_validator
+  [ "$status" -eq 0 ]
 }

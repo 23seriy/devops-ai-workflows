@@ -6,11 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Fixed
+
+- `/jira-my-tasks` gained the standard `## Safety rules` section (it already handled credentials correctly via a 0600 curl config; this documents it).
+
 ### Added — Tests
 
 - **Smoke tests** (`scripts/tests/smoke.bats`) for the parsing logic workflows depend on, so a refactor can't silently break a report.
 - Parsers extracted into tested scripts: `kafka-partition-report.sh`, `log-pattern-extract.sh`, `slo-report.py` (the workflows now call these instead of inline `awk`/`python3`).
 - `scripts/tests/fixtures/` with sample Kafka describe output, SLI CSV, and an app log.
+- `validate-repo.sh` enforces workflow **structure** the `workflow-author` subagent reviews for: a `## Prerequisites` section, a `## Safety rules` section, and a documented report/output destination (+2 bats tests).
 
 ### Added — Docs
 

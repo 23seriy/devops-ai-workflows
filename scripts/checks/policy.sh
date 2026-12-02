@@ -49,3 +49,29 @@ check_read_only_policy() {
   echo ""
   return "$policy_violations"
 }
+
+# Structural completeness the workflow-author subagent checks for: every
+# workflow must document prerequisites and a safety section, and expose a
+# report/output destination input.
+check_workflow_sections() {
+  echo "== Workflow sections =="
+  local errors=0 file
+  while IFS= read -r file; do
+    if ! grep -q '^## Prerequisites' "$file"; then
+      echo "❌ Missing '## Prerequisites' section: $file"
+      errors=$((errors + 1))
+    fi
+    if ! grep -qiE '^## Safety( rules)?[[:space:]]*$' "$file"; then
+      echo "❌ Missing '## Safety rules' section: $file"
+      errors=$((errors + 1))
+    fi
+    # Accept either an explicit REPORT_DIR/OUTPUT_DIR input or a -reports/ path.
+    if ! grep -qE 'REPORT_DIR|OUTPUT_DIR|-reports/|reports/[a-z]' "$file"; then
+      echo "❌ No report/output destination documented: $file"
+      errors=$((errors + 1))
+    fi
+  done < <(find .claude/commands -name '*.md' | sort)
+  [ "$errors" -eq 0 ] && echo "✅ All workflows document prerequisites, safety, and output"
+  echo ""
+  return "$errors"
+}

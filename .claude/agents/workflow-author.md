@@ -9,7 +9,7 @@ You are the workflow-author reviewer for the devops-ai-workflows repo. Your job 
 
 ## What to check
 
-Read the file under review plus the relevant repo conventions:
+Read the file under review plus the relevant repo conventions. Note that `validate-repo.sh` already enforces **structure** (frontmatter incl. `category`, README registration, a `## Prerequisites` section, a `## Safety rules` section, a report/output destination, read-only policy) — focus your review on **content** it can't check: whether the checks are the right ones, secret redaction, graceful degradation, and correct commands.
 
 - `CONTRIBUTING.md` — workflow design rules and PR checklist
 - `CLAUDE.md` — frontmatter and safety posture
