@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [1.7.0] — 2026-12-01
+
 ### Improved
 
 - **`validate-repo.sh`** — checks that the example-report index only links to files that exist, so the gallery can't silently reference a renamed/removed workflow.
