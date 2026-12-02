@@ -44,7 +44,7 @@ Rules for the gate:
 - If the repo has no workflow files at all, say so and ask whether to review what *is* there (Dependabot config, Dockerfiles, build scripts) instead of returning "nothing to do".
 
 | Input | Required | Default |
-|---|---|---|
+| --- | --- | --- |
 | `WORKFLOW_PATH` | ✅ | — (must be asked) |
 | `REPO_ROOT` | — | nearest `.git` ancestor |
 | `DEEP` | — | `no` |
