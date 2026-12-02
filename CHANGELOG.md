@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-01
+
 ### Changed
 
 - **`scripts/validate-repo.sh`** is now a thin dispatcher over `scripts/checks/` (`workflows.sh`, `docs.sh`, `policy.sh`, `repo.sh`). Each check is an isolated function that returns its own failure count, so checks can be tested and evolved independently. Behaviour and output are unchanged.
