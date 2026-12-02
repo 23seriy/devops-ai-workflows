@@ -242,3 +242,46 @@ MD
   run_validator
   [ "$status" -eq 0 ]
 }
+
+@test "an opt-in APPLY=yes workflow may omit the read-only Safety section" {
+  write_workflow good '## Step 1 — fix (opt-in APPLY=yes)
+
+```bash
+APPLY=yes
+kubectl delete pod foo -n bar
+```
+
+Write `./good-reports/x.md`.'
+  run_validator
+  [ "$status" -eq 0 ]
+
+  # …Prerequisites and the report destination are still mandatory.
+  cat > "$FIXTURE/.claude/commands/good.md" <<'MD'
+---
+description: test workflow
+argument-hint: "X=..."
+category: kubernetes
+---
+
+# /good
+
+## Step 1 — fix (opt-in APPLY=yes)
+
+```bash
+APPLY=yes
+kubectl delete pod foo -n bar
+```
+MD
+  run_validator
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"does not describe a report"* ]]
+}
+
+@test "a read-only workflow still requires the Safety section" {
+  write_workflow good 'Write `./good-reports/x.md`.'
+  awk '/^## Safety rules/{exit} {print}' "$FIXTURE/.claude/commands/good.md" > "$FIXTURE/tmp"
+  mv "$FIXTURE/tmp" "$FIXTURE/.claude/commands/good.md"
+  run_validator
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Missing '## Safety rules' section"* ]]
+}
