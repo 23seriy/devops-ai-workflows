@@ -51,6 +51,7 @@ check_repo() {
     check_read_only_policy \
     check_release_tags_documented \
     check_changelog_subheadings \
+    check_example_links \
     check_script_executability \
     check_settings_json \
     check_optional_linters
