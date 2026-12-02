@@ -164,3 +164,11 @@ In Progress        :  7
 Ready for Testing  :  4
 Backlog            : 18
 ```
+
+## Safety rules
+
+- **Read-only against Jira.** Only `GET`/search requests — no issue creation, edits, transitions, or comments.
+- Credentials live in `~/.jira-credentials` (chmod 600) and are passed to `curl` via a mode-0600 config file, never on the command line, so they don't appear in `ps`.
+- Never echo `JIRA_TOKEN`, `JIRA_EMAIL`, or the request headers. The snapshot contains issue fields only.
+- The temp response and curl config files are removed on exit (`trap … EXIT`); the only persistent output is the dated snapshot in `OUTPUT_DIR`.
+- Writes stay inside `OUTPUT_DIR` (default `~/src/my_tasks`); the directory is created if missing and nothing else is touched.
