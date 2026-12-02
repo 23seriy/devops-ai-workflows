@@ -1,0 +1,7 @@
+2026-01-01T00:00:01Z INFO  server started on port 8080
+2026-01-01T00:00:02Z ERROR upstream timeout: connect to 10.0.0.12:5432 failed after 3000ms
+2026-01-01T00:00:03Z ERROR upstream timeout: connect to 10.0.0.15:5432 failed after 4500ms
+2026-01-01T00:00:04Z WARN  cache miss ratio high: 62%
+2026-01-01T00:00:05Z ERROR request 550e8400-e29b-41d4-a716-446655440000 failed: invalid token abc123def456abc1
+2026-01-01T00:00:06Z ERROR request 660f9500-f30c-52e5-b827-557766551111 failed: invalid token zzz999yyy888xxx7
+2026-01-01T00:00:07Z INFO  healthcheck ok

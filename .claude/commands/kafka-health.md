@@ -49,24 +49,13 @@ Stop and report if the cluster is unreachable.
 
 ```bash
 "$KAFKA_HOME/bin/kafka-topics.sh" --bootstrap-server "$BROKERS" --describe 2>/dev/null \
-| awk '
-  /^\s*Topic:/            { topic = $2 }
-  /Partition:/ {
-    part=""; repl=""; isr=""; offline=0
-    for (i = 1; i <= NF; i++) {
-      if ($i == "Partition:")     part = $(i+1)
-      if ($i == "Replicas:")      repl = $(i+1)
-      if ($i == "Isr:")           isr  = $(i+1)
-      if ($i == "Leader:" && $(i+1) == "-1") offline = 1
-    }
-    nr = split(repl, a, ","); ni = split(isr, b, ",")
-    if (offline)      printf "OFFLINE   %s-%s (replicas=%s isr=%s)\n", topic, part, repl, isr
-    else if (ni < nr) printf "UNDER-REP %s-%s (replicas=%d isr=%d)\n", topic, part, nr, ni
-  }' | tee /tmp/kafka-repl.$$ | head -"${TOP_N:-20}"
+  | ./scripts/kafka-partition-report.sh | tee /tmp/kafka-repl.$$ | head -"${TOP_N:-20}"
 
-echo "offline: $(grep -c '^OFFLINE' /tmp/kafka-repl.$$)  under-replicated: $(grep -c '^UNDER-REP' /tmp/kafka-repl.$$)"
+tail -1 /tmp/kafka-repl.$$
 rm -f /tmp/kafka-repl.$$
 ```
+
+The parser lives in [`scripts/kafka-partition-report.sh`](../scripts/kafka-partition-report.sh) (covered by smoke tests) — it prints one line per problem partition plus an `offline: N  under-replicated: M` summary.
 
 Flag:
 
