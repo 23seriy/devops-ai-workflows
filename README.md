@@ -141,7 +141,7 @@ A growing collection of **AI-agent workflows, prompts, and rules** for day-to-da
 | --- | --- | --- | --- |
 | [jira-my-tasks](./.claude/commands/jira-my-tasks.md) | `/jira-my-tasks` | Fetch your open Jira issues (not Done) and save a timestamped markdown snapshot to `~/src/my_tasks/YYYY-MM-DD-HHMM.md`. Grouped by In Progress / Ready for Testing / Backlog. | `curl`, `python3`. `~/.jira-credentials` with API token. |
 
-Want to see the output first? Browse [example reports](./docs/examples) from `/k8s-debug`, `/terraform-plan-review`, `/slo-review`, and `/iac-secrets-scan`.
+Want to see the output first? Browse [example reports](./docs/examples) — samples for `/k8s-debug`, `/terraform-plan-review`, `/slo-review`, `/iac-secrets-scan`, `/redis-health`, and `/image-cve-triage`.
 
 More on the way — see [Roadmap](#roadmap).
 

@@ -57,3 +57,22 @@ check_changelog_subheadings() {
   echo ""
   return "$errors"
 }
+
+# Example reports must link to workflows that actually exist, so the gallery
+# can't silently reference a renamed/removed workflow.
+check_example_links() {
+  [ -f docs/examples/README.md ] || return 0
+  echo "== Example report links =="
+  local errors=0 link target
+  while IFS= read -r link; do
+    target=${link#../../}          # strip ../../ -> .claude/commands/x.md
+    if [ ! -e "$target" ]; then
+      echo "❌ Example index links to a missing file: $link"
+      errors=$((errors + 1))
+    fi
+  done < <(grep -oE '\]\(\.\./\.\./[^)]+\)' docs/examples/README.md \
+             | sed -E 's/^.*\((.*)\)$/\1/' | sort -u)
+  [ "$errors" -eq 0 ] && echo "✅ Example report links resolve"
+  echo ""
+  return "$errors"
+}

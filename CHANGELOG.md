@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Improved
+
+- **`validate-repo.sh`** — checks that the example-report index only links to files that exist, so the gallery can't silently reference a renamed/removed workflow.
+
 ### Fixed
 
 - `/jira-my-tasks` gained the standard `## Safety rules` section (it already handled credentials correctly via a 0600 curl config; this documents it).
@@ -21,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - `docs/getting-started.md` — a linear onboarding path (requirements → pick a workflow → run → find the report → guardrails), linked from the top of the README
 - `python3` documented as a prerequisite in `CONTRIBUTING.md` (9 workflows require it)
+- Two more example reports: `/redis-health` and `/image-cve-triage` (6 examples total)
 
 ## [1.6.0] — 2026-12-01
 
