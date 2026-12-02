@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Improved
+
+- **`/github-actions-review`** — sharper after several real runs: a **Step 2b** pass that reports whether the pipeline can actually fail (`|| true`, `-d relaxed`, `continue-on-error`, unrequired checks), a `LEARNING=yes` mode that adds a docs-linked "Learning path", an **Enforcement** section in the report, and guidance to confirm files (and findings) before writing. Fixed the Step 1 discovery snippet (the `elif` could never be false) and the Step 4 pinning grep now reports counts.
+
+### Fixed
+
+- `validate-repo.sh` no longer flags an opt-in `APPLY=yes` workflow for omitting the "read-only" `## Safety rules` section — that section contradicted the mutation, so the policy check was the one enforcing it. `## Prerequisites` and a report destination are still required.
+
 ## [1.7.0] — 2026-12-01
 
 ### Improved

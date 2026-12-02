@@ -22,9 +22,7 @@ check_read_only_policy() {
   local mutation_re policy_violations=0 file lines line idx lineno start context in_fence
   mutation_re='(kubectl[[:space:]]+(apply|delete|scale|drain|cordon|taint|patch|replace)|terraform[[:space:]]+(apply|destroy|import|state[[:space:]]+(rm|mv|push))|helm[[:space:]]+(install|upgrade|uninstall|rollback)|aws[[:space:]]+[a-z0-9-]+[[:space:]]+(create|delete|put|update|modify|terminate|run|start|stop|reboot)[a-z-]*|aws[[:space:]]+s3[[:space:]]+(rm|mv|cp))'
   while IFS= read -r file; do
-    # bash 3.2-safe: slurp into a newline-split array without mapfile.
     IFS=$'\n' read -r -d '' -a lines < "$file" || true
-    # Inside fenced code blocks only — prose mentions ("never run helm upgrade") are documentation.
     in_fence=0
     for idx in "${!lines[@]}"; do
       line=${lines[$idx]}
@@ -35,7 +33,6 @@ check_read_only_policy() {
       [ "$in_fence" -eq 1 ] || continue
       [[ "$line" =~ ^[[:space:]]*# ]] && continue
       grep -qE "$mutation_re" <<<"$line" || continue
-      # Allowed only inside a step/section gated by an opt-in flag (e.g. DEEP=yes, APPLY=yes).
       lineno=$((idx + 1))
       start=$((idx - 19)); [ "$start" -lt 0 ] && start=0
       context=$(printf '%s\n' "${lines[@]:start:lineno-start}")
@@ -51,17 +48,22 @@ check_read_only_policy() {
 }
 
 # Structural completeness the workflow-author subagent checks for: every
-# workflow must document prerequisites and a safety section, and expose a
-# report/output destination input.
+# read-only workflow must document prerequisites and a safety section, and
+# expose a report/output destination input. A workflow that intentionally
+# ships opt-in fix commands (APPLY=yes) still needs Prerequisites and a report
+# destination, but not a "read-only" Safety section — a mutating workflow that
+# claims to be read-only contradicts check_read_only_policy below.
 check_workflow_sections() {
   echo "== Workflow sections =="
-  local errors=0 file
+  local errors=0 file mutate=0
   while IFS= read -r file; do
+    mutate=0
+    grep -qE 'APPLY[[:space:]]*=[[:space:]]*yes|DEEP[[:space:]]*=[[:space:]]*yes' "$file" && mutate=1
     if ! grep -q '^## Prerequisites' "$file"; then
       echo "❌ Missing '## Prerequisites' section: $file"
       errors=$((errors + 1))
     fi
-    if ! grep -qiE '^## Safety( rules)?[[:space:]]*$' "$file"; then
+    if [ "$mutate" -eq 0 ] && ! grep -qiE '^## Safety( rules)?[[:space:]]*$' "$file"; then
       echo "❌ Missing '## Safety rules' section: $file"
       errors=$((errors + 1))
     fi
