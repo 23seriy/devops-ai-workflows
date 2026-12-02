@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Improved
 
+- **Input gate now uses the runtime question tool** — the Step 0 gate prefers `AskUserQuestion` (Claude Code) / `ask_user` (Copilot SDK), which blocks until answered, and falls back to a text prompt elsewhere. `validate-repo.sh` also fails a workflow that *names* one of those tools without instructing a call, so the gate cannot be described but never invoked.
 - **`/github-actions-review` now hard-gates its inputs** — a bare invocation, or one missing `WORKFLOW_PATH`, stops at a **Step 0** and asks (detection happens only to *suggest* a path, never to authorize starting). The convention is now enforceable: `argument-hint` can mark an arg `(required)`, and `validate-repo.sh`'s new `check_required_inputs_declared` fails a workflow that declares a required input without an ask-before-starting gate and a `Required` column in its `## Inputs` table.
 
 - **`/github-actions-review`** — sharper after several real runs: a **Step 2b** pass that reports whether the pipeline can actually fail (`|| true`, `-d relaxed`, `continue-on-error`, unrequired checks), a `LEARNING=yes` mode that adds a docs-linked "Learning path", an **Enforcement** section in the report, and guidance to confirm files (and findings) before writing. Fixed the Step 1 discovery snippet (the `elif` could never be false) and the Step 4 pinning grep now reports counts.

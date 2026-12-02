@@ -98,6 +98,14 @@ check_required_inputs_declared() {
           echo "❌ Required input declared but no Inputs table with a Required column: $file"
           errors=$((errors + 1))
         fi
+        # An interactive tool call (AskUserQuestion / ask_user) is the stronger
+        # gate. It is optional, but if the file names one it must also say to
+        # call it — otherwise the runtime never blocks.
+        if grep -qE 'AskUserQuestion|ask_user' "$file" && \
+           ! grep -qiE '(call|use|invoke)[^.]{0,40}(AskUserQuestion|ask_user)' "$file"; then
+          echo "❌ $file mentions a question tool but does not instruct calling it"
+          errors=$((errors + 1))
+        fi
         ;;
     esac
   done < <(find .claude/commands -name '*.md' | sort)
