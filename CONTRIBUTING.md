@@ -43,7 +43,7 @@ Thanks for helping grow this collection! The goal is a curated set of **safe, re
    - `"[PROFILE=...] [REGION=...] [DEEP=yes|no]"`
    - `"POLICY_ARN=... | PRINCIPAL_ARN=... | POLICY_FILE=path"`
 
-   **Required inputs must be declared, not assumed.** If the workflow cannot run without an input, mark it `(required)` in `argument-hint`, add an `## Inputs` table with a `Required` column, and tell the model to **stop and ask** before starting when it is missing. A bare `/command` must prompt, not guess. `validate-repo.sh` enforces this (`check_required_inputs_declared`).
+   **Required inputs must be declared, not assumed.** If the workflow cannot run without an input, mark it `(required)` in `argument-hint`, add an `## Inputs` table with a `Required` column, and tell the model to **stop and ask** before starting when it is missing. A bare `/command` must prompt, not guess. Prefer the runtime's question tool (`AskUserQuestion` in Claude Code, `ask_user` in the Copilot SDK) so the gate blocks; fall back to a text prompt where unavailable. If you name one of those tools, instruct the model to call it — `validate-repo.sh` (`check_required_inputs_declared`) enforces the marker, the table, the gate, and this consistency.
 
    Do not add editor-specific keys (`auto_execution_mode`, `model_provider`, etc.) — `validate-repo.sh` rejects them.
 

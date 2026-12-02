@@ -311,3 +311,38 @@ Write `./good-reports/x.md`.'
   run_validator
   [ "$status" -eq 0 ]
 }
+
+@test "naming a question tool without instructing a call fails" {
+  write_workflow good '## Inputs
+
+Stop before Step 1 if it is missing.
+
+| Input | Required | Default |
+| --- | --- | --- |
+| `X` | yes | — |
+
+Runtimes may expose AskUserQuestion.
+
+Write `./good-reports/x.md`.'
+  sed -i.bak 's/^argument-hint: .*/argument-hint: "X=... (required) [REPORT_DIR=...]"/' \
+    "$FIXTURE/.claude/commands/good.md"
+  run_validator
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"does not instruct calling it"* ]]
+}
+
+@test "naming a question tool and instructing a call passes" {
+  write_workflow good '## Inputs
+
+Call AskUserQuestion with the inputs and stop before Step 1 if they are missing.
+
+| Input | Required | Default |
+| --- | --- | --- |
+| `X` | yes | — |
+
+Write `./good-reports/x.md`.'
+  sed -i.bak 's/^argument-hint: .*/argument-hint: "X=... (required) [REPORT_DIR=...]"/' \
+    "$FIXTURE/.claude/commands/good.md"
+  run_validator
+  [ "$status" -eq 0 ]
+}

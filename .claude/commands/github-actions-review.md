@@ -27,7 +27,12 @@ Static analysis of GitHub Actions workflow files (`.github/workflows/*.yml`) for
 
 ### Step 0 — Resolve inputs before doing any work
 
-**This is a hard gate.** If the invocation has no arguments (bare `/github-actions-review`), or any required input is missing, **stop before Step 1** and ask in one short block:
+**This is a hard gate.** If the invocation has no arguments (bare `/github-actions-review`), or any required input is missing, **stop before Step 1** and ask — preferring the runtime's question tool over plain text:
+
+- **Claude Code / Copilot SDK:** call `AskUserQuestion` (Claude Code) or `ask_user` (Copilot SDK) in a single call, with one field per input: `WORKFLOW_PATH` (required; put the detected path first), `DEEP` (`no`/`yes`), `LEARNING` (`no`/`yes`). This blocks until answered, so the gate cannot be skipped.
+- **Other / no such tool:** ask in one short text block (below) and wait. Do **not** proceed on a guess.
+
+Use the detected file only as a *pre-filled default* in the question — detection happens at Step 1, so at this point read **at most** a directory listing of `.github/workflows/` to populate the option; do not read files, grep, or analyse.
 
 > Run `/github-actions-review` with:
 >
@@ -37,10 +42,9 @@ Static analysis of GitHub Actions workflow files (`.github/workflows/*.yml`) for
 > - **LEARNING** (optional) — `yes` to add the docs-linked Learning path. Default: `no`.
 > - **REPORT_DIR** (optional) — default: `./github-actions-review-reports`.
 
-Rules for the gate:
+After the answer:
 
-- Do **not** begin discovery, grep, or analysis until `WORKFLOW_PATH` is supplied or the user explicitly says "use the detected file".
-- If `WORKFLOW_PATH` was passed, echo the resolved inputs back in one line and proceed without asking again.
+- If `WORKFLOW_PATH` was passed **or confirmed**, echo the resolved inputs back in one line and proceed without asking again.
 - If the repo has no workflow files at all, say so and ask whether to review what *is* there (Dependabot config, Dockerfiles, build scripts) instead of returning "nothing to do".
 
 | Input | Required | Default |
